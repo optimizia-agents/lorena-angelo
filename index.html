@@ -246,6 +246,30 @@
       #galeria .gallery-photo:nth-of-type(5){grid-column:1/-1;height:clamp(270px,82vw,410px)}
     }
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch{animation:none}#inicio .heart-seal{animation:none}}
+    html,body{overflow-x:clip}
+    .page-shell{overflow-x:clip}
+    #inicio .hero-backdrop{inset:0}
+    #inicio .hero-wave{right:0;left:0}
+    #inicio .hero-branch svg{stroke-width:1.28}
+    #inicio .hero-branch svg .leaf{fill:rgba(248,245,233,.14)}
+    #inicio .heart-seal:before{content:"♥";width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;color:rgba(205,183,141,.98);font:clamp(4.5rem,6.2vw,5.6rem)/.9 var(--serif);text-shadow:0 2px 8px #241d1233}
+    #inicio .heart-seal{animation:none}
+    #inicio .heart-seal:before{transform-origin:50% 58%;animation:romantic-heartbeat 1.55s cubic-bezier(.36,.07,.19,.97) infinite}
+    @keyframes romantic-heartbeat{0%,100%{transform:scale(1)}9%{transform:scale(1.2)}18%{transform:scale(1.04)}29%{transform:scale(1.15)}43%{transform:scale(1)} }
+    #entry-screen .entry-card .entry-heart{display:block!important;margin-bottom:1.05rem;color:#e3c994;font-size:3.35rem;line-height:1;text-shadow:0 3px 14px #241d123b;animation:romantic-heartbeat 1.5s cubic-bezier(.36,.07,.19,.97) infinite}
+    #inicio .hero-branch{width:clamp(320px,36vw,540px)}
+    #inicio .hero-branch-left{top:-8%;left:-7%;transform-origin:5% 5%;animation:branch-sway-left 4.5s ease-in-out infinite alternate}
+    #inicio .hero-branch-right{right:-7%;bottom:-10%;transform-origin:95% 95%;animation:branch-sway-right 4.8s ease-in-out -1.2s infinite alternate}
+    @keyframes branch-sway-left{0%,100%{transform:rotate(-3deg) translate3d(0,0,0)}50%{transform:rotate(8deg) translate3d(12px,4px,0)}}
+    @keyframes branch-sway-right{0%,100%{transform:scaleX(-1) rotate(-3deg) translate3d(0,0,0)}50%{transform:scaleX(-1) rotate(8deg) translate3d(-12px,-4px,0)}}
+    @media(max-width:700px){
+      #inicio .hero-branch{width:clamp(285px,76vw,410px)}
+      #inicio .hero-branch-left{top:-10%;left:-18%;animation:branch-sway-left 4.4s ease-in-out infinite alternate}
+      #inicio .hero-branch-right{right:-18%;bottom:-13%;animation:branch-sway-right 4.8s ease-in-out -1s infinite alternate}
+      #inicio .hero-branch svg{stroke-width:1.35}
+      #inicio .heart-seal:before{font-size:3.75rem}
+    }
+    @media(prefers-reduced-motion:reduce){#inicio .hero-branch,#inicio .heart-seal:before,#entry-screen .entry-heart{animation:none}}
   </style>
 </head>
 <body class="locked">
@@ -261,6 +285,10 @@
 <path class="leaf" d="M270 91C271 49 296 19 336 10c-4 40-25 68-63 81Z"/><path class="vein" d="M273 94Q301 48 336 10m-21 23 5 23m-30 0 17 15"/>
 <path class="leaf" d="M55 400C20 384 5 353 12 319c34 18 54 43 53 75Z"/><path class="vein" d="M66 397Q37 357 12 319m17 24 0-19m21 44-3-22"/>
 <path class="leaf" d="M314 55C311 25 326 6 353 0c2 28-8 47-31 60Z"/><path class="vein" d="M316 57Q333 25 353 0m-15 17 4 18m-20 1 11 12"/>
+<path class="leaf" d="M157 215C126 245 88 246 55 221c31-28 64-36 100-17Z"/><path class="vein" d="M160 214Q111 219 55 221m39-1 13-21m14 21-1 20"/>
+<path class="leaf" d="M205 148C236 171 271 171 298 149c-28-24-58-27-87-8Z"/><path class="vein" d="M207 147Q250 151 298 149m-36 1-13-20m-11 20 1 19"/>
+<path class="leaf" d="M90 349C111 375 143 379 168 360c-22-24-45-32-70-23Z"/><path class="vein" d="M94 348Q132 354 168 360m-29-5-7-18m-14 16-2 17"/>
+<path class="leaf" d="M348 57C356 82 379 91 402 83c-12-27-29-38-52-36Z"/><path class="vein" d="M350 58Q379 72 402 83m-18-8 9-16m-24 10-1-18"/>
 </g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 420 460"><g>
 <path class="stem" d="M8 452C79 389 91 318 127 252S214 113 408 8"/>
 <path class="leaf" d="M115 275C66 275 30 246 18 204c48 4 83 23 106 60Z"/><path class="vein" d="M122 267Q76 242 18 204M76 242l-19-25m42 41-6-29m-27 4-22 3"/>
@@ -271,6 +299,10 @@
 <path class="leaf" d="M270 91C271 49 296 19 336 10c-4 40-25 68-63 81Z"/><path class="vein" d="M273 94Q301 48 336 10m-21 23 5 23m-30 0 17 15"/>
 <path class="leaf" d="M55 400C20 384 5 353 12 319c34 18 54 43 53 75Z"/><path class="vein" d="M66 397Q37 357 12 319m17 24 0-19m21 44-3-22"/>
 <path class="leaf" d="M314 55C311 25 326 6 353 0c2 28-8 47-31 60Z"/><path class="vein" d="M316 57Q333 25 353 0m-15 17 4 18m-20 1 11 12"/>
+<path class="leaf" d="M157 215C126 245 88 246 55 221c31-28 64-36 100-17Z"/><path class="vein" d="M160 214Q111 219 55 221m39-1 13-21m14 21-1 20"/>
+<path class="leaf" d="M205 148C236 171 271 171 298 149c-28-24-58-27-87-8Z"/><path class="vein" d="M207 147Q250 151 298 149m-36 1-13-20m-11 20 1 19"/>
+<path class="leaf" d="M90 349C111 375 143 379 168 360c-22-24-45-32-70-23Z"/><path class="vein" d="M94 348Q132 354 168 360m-29-5-7-18m-14 16-2 17"/>
+<path class="leaf" d="M348 57C356 82 379 91 402 83c-12-27-29-38-52-36Z"/><path class="vein" d="M350 58Q379 72 402 83m-18-8 9-16m-24 10-1-18"/>
 </g></svg></div><div class="hero-content"><span class="hero-date">13.03.2027</span><h1 id="hero-title"><span class="name">Lorena</span><span class="heart-seal" aria-label="y"><span>&amp;</span></span><span class="name">Angelo</span></h1><p class="hero-quote">Nos hace mucha ilusión celebrar este día con las personas que queremos.</p><p class="hero-scroll">Desliza para descubrir<span aria-hidden="true">⌄</span></p></div></section>
       <section class="section" id="detalles" aria-labelledby="details-title"><div class="section-inner"><div class="countdown-medallion"><h2 class="section-title" id="details-title">Faltan</h2><div class="countdown" aria-label="Cuenta atrás para la boda"><div class="count"><strong data-unit="days">—</strong><span>Días</span></div><div class="count"><strong data-unit="hours">—</strong><span>Horas</span></div><div class="count"><strong data-unit="minutes">—</strong><span>Minutos</span></div><div class="count"><strong data-unit="seconds">—</strong><span>Segundos</span></div></div><span class="countdown-heart" aria-hidden="true">♥</span></div><div class="guest-invite"><span class="guest-number">♡</span><h3>INVITADOS</h3><p>Aquí aparecerán los nombres de cada invitado cuando preparemos las invitaciones personalizadas.</p><p class="guest-welcome">Nos hace mucha ilusión compartir este momento contigo. ¡Te esperamos!</p></div></div></section>
       <section class="section events" id="eventos" aria-labelledby="events-title"><div class="section-inner"><div class="section-heading"><span class="kicker">El gran día</span><h2 class="section-title" id="events-title">Nos encontraremos aquí</h2><p class="copy">Estamos preparando cada detalle para compartirlo contigo.</p></div><div class="event-divider" aria-hidden="true"><span class="event-seal"><svg viewBox="0 0 48 48"><circle cx="18" cy="26" r="11"/><circle cx="30" cy="26" r="11"/><path d="M22 8c0-4 5-4 5 0s-5 4-5 0z"/></svg></span><span class="event-seal"><svg viewBox="0 0 48 48"><path d="M9 35l17-17M12 37l4-1-3-3-1 4zM25 14l3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM34 34l2-4 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg></span></div><div class="event-grid"><article class="event-card"><span class="ornament" aria-hidden="true">♡</span><h3>Ceremonia</h3><h4>Día</h4><p>13 de marzo de 2027</p><p class="pending">Hora por confirmar</p><h4>Lugar</h4><p class="pending">Lugar por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article><article class="event-card"><span class="ornament" aria-hidden="true">♡</span><h3>Celebración</h3><h4>Día</h4><p>13 de marzo de 2027</p><h4>Lugar</h4><p class="pending">Lugar y horario por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article></div></div></section>
