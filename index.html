@@ -325,16 +325,16 @@
     @media(max-width:700px){#inicio .hero-branch{width:clamp(245px,75vw,325px)}}
     /* La ilustración se dibuja hoja a hoja al abrir la invitación. */
     body.locked #inicio .sprig path{stroke-dasharray:1300;stroke-dashoffset:1300;opacity:0}
-    body.invitation-open #inicio .sprig .stem{animation:leaf-line-in 1.15s ease-out both}
-    body.invitation-open #inicio .sprig .leaf,body.invitation-open #inicio .sprig .vein{animation:leaf-line-in 1.05s ease-out both}
-    body.invitation-open #inicio .sprig .leaf:nth-of-type(2),body.invitation-open #inicio .sprig .vein:nth-of-type(3){animation-delay:.08s}
-    body.invitation-open #inicio .sprig .leaf:nth-of-type(4),body.invitation-open #inicio .sprig .vein:nth-of-type(5){animation-delay:.24s}
-    body.invitation-open #inicio .sprig .leaf:nth-of-type(6),body.invitation-open #inicio .sprig .vein:nth-of-type(7){animation-delay:.4s}
-    body.invitation-open #inicio .sprig .leaf:nth-of-type(8),body.invitation-open #inicio .sprig .vein:nth-of-type(9){animation-delay:.56s}
-    body.invitation-open #inicio .sprig .leaf:nth-of-type(10),body.invitation-open #inicio .sprig .vein:nth-of-type(11){animation-delay:.72s}
+    body.invitation-open #inicio .sprig .stem{animation:leaf-line-in 1.4s ease-out both}
+    body.invitation-open #inicio .sprig .leaf,body.invitation-open #inicio .sprig .vein{animation:leaf-line-in 1.25s ease-out both}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(2),body.invitation-open #inicio .sprig .vein:nth-of-type(3){animation-delay:.12s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(4),body.invitation-open #inicio .sprig .vein:nth-of-type(5){animation-delay:.28s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(6),body.invitation-open #inicio .sprig .vein:nth-of-type(7){animation-delay:.44s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(8),body.invitation-open #inicio .sprig .vein:nth-of-type(9){animation-delay:.6s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(10),body.invitation-open #inicio .sprig .vein:nth-of-type(11){animation-delay:.76s}
     @keyframes leaf-line-in{from{stroke-dashoffset:1300;opacity:0}to{stroke-dashoffset:0;opacity:.94}}
     #galeria,.party,.share{background-position:center -48px}
-    #galeria.is-visible,.party.is-visible,.share.is-visible{animation:botanical-settle 1.05s cubic-bezier(.2,.7,.2,1) forwards}
+    #galeria.is-visible,.party.is-visible,.share.is-visible{animation:botanical-settle 1.3s cubic-bezier(.2,.7,.2,1) forwards}
     @keyframes botanical-settle{from{background-position:center -48px}to{background-position:center 0}}
     @media(prefers-reduced-motion:reduce){body.locked #inicio .sprig path{stroke-dasharray:none;stroke-dashoffset:0;opacity:1}body.invitation-open #inicio .sprig path{animation:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:1}#galeria.is-visible,.party.is-visible,.share.is-visible{animation:none;background-position:center 0}}
     /* Portada móvil: composición vertical, retrato completo y ramas ligeras en las esquinas. */
@@ -360,9 +360,9 @@
     @media(max-width:700px){
       #inicio .heart-seal{animation:none!important;transform:none!important;}
       #inicio .heart-seal span{display:inline-block;animation:none!important;transform:none!important;}
-      #inicio .heart-seal:before{transform-origin:50% 62%;animation:mobile-heartbeat 2s cubic-bezier(.36,.07,.19,.97) infinite!important;}
+      #inicio .heart-seal:before{transform-origin:50% 62%;animation:mobile-heartbeat 2.4s cubic-bezier(.36,.07,.19,.97) infinite!important;}
     }
-    @keyframes mobile-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.16)}16%{transform:scale(1)}23%{transform:scale(1.09)}33%{transform:scale(1)} }
+    @keyframes mobile-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.11)}16%{transform:scale(1)}23%{transform:scale(1.06)}33%{transform:scale(1)} }
     @media(max-width:700px){
       #inicio .heart-seal{width:3.2rem;height:3.2rem;margin:.1rem 0;font-size:1.75rem;}
       #inicio .heart-seal:before{font-size:3.2rem!important;}
@@ -374,8 +374,8 @@
       #inicio .hero-backdrop{background-position:center 42%}
       #inicio .hero-wave{z-index:1;height:clamp(90px,18vw,120px);}
     }
-    #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 2s cubic-bezier(.36,.07,.19,.97) infinite;}
-    @keyframes entry-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.16)}16%{transform:scale(1)}23%{transform:scale(1.09)}33%{transform:scale(1)}}
+    #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 2.4s cubic-bezier(.36,.07,.19,.97) infinite;}
+    @keyframes entry-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.11)}16%{transform:scale(1)}23%{transform:scale(1.06)}33%{transform:scale(1)}}
     @media(prefers-reduced-motion:reduce){#entry-screen .entry-card .entry-heart{animation:none}}
   </style>
 </head>
