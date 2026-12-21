@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <meta name="description" content="La invitación de boda de Lorena y Angelo. Muy pronto compartiremos todos los detalles.">
+  <title>Lorena &amp; Angelo — Nos casamos</title>
+  <style>
+    :root {
+      --paper: #f4f0e7;
+      --paper-light: #fbf9f4;
+      --ink: #263b32;
+      --muted: #6d756a;
+      --olive: #71806c;
+      --rose: #9b6259;
+      --line: #d8d1c3;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 20%, rgba(163, 143, 107, .08), transparent 31rem),
+        radial-gradient(ellipse at 88% 62%, rgba(113, 128, 108, .08), transparent 34rem),
+        var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .page-shell { overflow: hidden; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.15rem clamp(1.2rem, 5vw, 4.5rem);
+    }
+    .monogram { font-family: var(--serif); font-size: 1.3rem; letter-spacing: .08em; text-decoration: none; }
+    .nav { display: flex; gap: clamp(.7rem, 2vw, 1.8rem); align-items: center; }
+    .nav a { text-decoration: none; font-size: .75rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+    .nav a:hover, .nav a:focus-visible { color: var(--rose); }
+    .hero {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: min(780px, 90svh);
+      padding: 4.5rem 1.5rem 5rem;
+      text-align: center;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 2rem clamp(1rem, 6vw, 5.5rem) 2.5rem;
+      border: 1px solid rgba(113, 128, 108, .37);
+      outline: 1px solid rgba(113, 128, 108, .18);
+      outline-offset: 7px;
+      pointer-events: none;
+    }
+    .hero-content { max-width: 720px; padding: 2rem 1rem; }
+    .eyebrow, .section-kicker {
+      display: block;
+      color: var(--rose);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin: 1.1rem 0 .65rem;
+      font-family: var(--serif);
+      font-size: clamp(3.1rem, 10vw, 7.3rem);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+    h1 .amp { display: block; margin: .12em 0; color: var(--rose); font-size: .47em; font-style: italic; letter-spacing: 0; }
+    .hero-copy { max-width: 31rem; margin: 1.3rem auto 0; color: var(--muted); font-family: var(--serif); font-size: clamp(1.05rem, 2.3vw, 1.3rem); }
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      margin-top: 2rem;
+      padding: .55rem 1rem;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: .72rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .date-chip::before, .date-chip::after { content: "✦"; color: var(--rose); font-size: .75rem; }
+    .music-note { display: inline-flex; align-items: center; gap: .55rem; margin-top: 1rem; padding: .38rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255,255,255,.32); font-size: .78rem; letter-spacing: .04em; }
+    .music-note span:first-child { color: var(--rose); font-size: 1rem; }
+
+    .scroll-cue { position: absolute; bottom: 3.7rem; left: 50%; transform: translateX(-50%); color: var(--muted); font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; }
+    .scroll-cue span { display: block; width: 1px; height: 2rem; margin: .55rem auto 0; background: var(--olive); }
+    .branch { position: absolute; z-index: -1; width: min(24vw, 250px); min-width: 115px; color: var(--olive); opacity: .72; }
+    .branch.left { left: clamp(.4rem, 4vw, 3.4rem); bottom: 7%; transform: rotate(-10deg); }
+    .branch.right { right: clamp(.4rem, 4vw, 3.4rem); top: 8%; transform: rotate(174deg); }
+    .branch path, .branch ellipse { fill: none; stroke: currentColor; stroke-width: 1.2; }
+    .branch ellipse { fill: rgba(113,128,108,.08); }
+    .section { padding: clamp(4.5rem, 9vw, 8rem) 1.25rem; }
+    .section-inner { width: min(100%, 1080px); margin: 0 auto; }
+    .intro { text-align: center; }
+    .intro h2, .section-title { margin: .65rem 0 1rem; font: 400 clamp(2rem, 5vw, 3.7rem)/1.08 var(--serif); letter-spacing: -.035em; }
+    .intro p { max-width: 42rem; margin: 0 auto; color: var(--muted); }
+    .countdown-wrap { margin-top: 3rem; }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(4rem, 1fr));
+      max-width: 560px;
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .count-unit { padding: 1rem .4rem; text-align: center; }
+    .count-unit + .count-unit { border-left: 1px solid var(--line); }
+    .count-number { display: block; font: 400 clamp(1.6rem, 4vw, 2.6rem)/1 var(--serif); }
+    .count-label { display: block; margin-top: .45rem; color: var(--muted); font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; }
+    .details-section { background: var(--paper-light); border-top: 1px solid rgba(216,209,195,.75); border-bottom: 1px solid rgba(216,209,195,.75); }
+    .event-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 2.8rem; }
+    .event-card {
+      position: relative;
+      padding: clamp(1.5rem, 4vw, 2.8rem);
+      border: 1px solid var(--line);
+      text-align: center;
+      background: rgba(255,255,255,.35);
+    }
+    .event-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(216,209,195,.64); pointer-events: none; }
+    .event-icon { color: var(--rose); font-size: 1.2rem; }
+    .event-card h3 { margin: .65rem 0 .9rem; font: 400 1.85rem var(--serif); }
+    .pending { display: inline-block; padding: .28rem .65rem; border-radius: 99px; background: #e9e5d9; color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+    .event-note { min-height: 3.4em; margin: .9rem auto 0; color: var(--muted); font-size: .92rem; }
+    .event-link { display: inline-block; margin-top: 1.2rem; color: var(--rose); font-size: .73rem; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+    .event-link[aria-disabled="true"] { opacity: .65; cursor: default; }
+    .rsvp-band { padding: 0 1.25rem; }
+    .rsvp-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+      width: min(100%, 1080px);
+      margin: 0 auto;
+      padding: clamp(1.6rem, 5vw, 3.5rem);
+      background: var(--ink);
+      color: var(--paper-light);
+    }
+    .rsvp-card::after { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(244,240,231,.3); pointer-events: none; }
+    .rsvp-card .section-kicker { color: #d4b4a3; }
+    .rsvp-card h2 { margin: .45rem 0 .5rem; font: 400 clamp(1.7rem, 4vw, 2.8rem) var(--serif); }
+    .rsvp-card p { margin: 0; color: rgba(251,249,244,.75); }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      min-width: 180px;
+      padding: .8rem 1.2rem;
+      border: 1px solid #d4b4a3;
+      background: transparent;
+      color: var(--paper-light);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .button.is-pending { cursor: default; opacity: .86; }
+    .gallery-grid { display: grid; grid-template-columns: 1.05fr .95fr 1fr; gap: 1rem; margin-top: 2.6rem; }
+    .gallery-tile {
+      display: grid;
+      place-items: center;
+      min-height: 225px;
+      padding: 1.5rem;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(113,128,108,.12), rgba(155,98,89,.09) 54%, rgba(255,255,255,.36));
+      color: var(--muted);
+      text-align: center;
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+    .gallery-tile:nth-child(2) { margin-top: 2rem; background: linear-gradient(35deg, rgba(155,98,89,.13), rgba(244,240,231,.2) 65%); }
+    .gallery-tile:nth-child(3) { margin-top: 4rem; background: linear-gradient(160deg, rgba(113,128,108,.14), rgba(255,255,255,.3)); }
+    .gallery-tile small { display: block; margin-top: .45rem; color: var(--rose); font: 600 .65rem var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .party-section { background: var(--paper-light); }
+    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: 2.6rem; background: var(--line); border: 1px solid var(--line); }
+    .info-card { min-height: 190px; padding: 1.8rem 1.5rem; background: var(--paper-light); text-align: center; }
+    .info-card .symbol { color: var(--rose); font-size: 1.35rem; }
+    .info-card h3 { margin: .55rem 0 .4rem; font: 400 1.45rem var(--serif); }
+    .info-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .footer { padding: 4rem 1.25rem 2.5rem; text-align: center; }
+    .footer-names { margin: 0; font: 400 clamp(2rem, 6vw, 3.5rem) var(--serif); }
+    .footer .amp { color: var(--rose); font-style: italic; }
+    .footer-note { margin: .6rem 0 0; color: var(--muted); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+    .private-note { width: fit-content; max-width: calc(100% - 2rem); margin: 1.5rem auto 0; padding: .55rem .85rem; border: 1px dashed #bcae96; border-radius: 4px; color: #777366; font-size: .72rem; }
+    @media (max-width: 720px) {
+      .topbar { padding-block: .9rem; }
+      .nav { gap: .85rem; }
+      .nav a { font-size: .62rem; letter-spacing: .04em; }
+      .hero { min-height: 80svh; padding-block: 3.2rem 4.7rem; }
+      .hero::before { inset: 1rem 1.1rem 2rem; outline-offset: 4px; }
+      .branch { width: 30vw; min-width: 88px; }
+      .branch.left { left: 1.1rem; bottom: 3%; }
+      .branch.right { right: 1.1rem; top: 3%; }
+      .event-grid { grid-template-columns: 1fr; }
+      .rsvp-card { grid-template-columns: 1fr; text-align: center; gap: 1.25rem; }
+      .button { justify-self: center; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+      .gallery-tile { min-height: 180px; font-size: 1rem; }
+      .gallery-tile:nth-child(2) { margin-top: 1.5rem; }
+      .gallery-tile:nth-child(3) { grid-column: 1 / -1; min-height: 150px; margin: 0; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-card { min-height: 0; padding: 1.35rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="monogram" href="#inicio" aria-label="Lorena y Angelo, inicio">L <span class="amp">&amp;</span> A</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a href="#detalles">Detalles</a>
+        <a href="#confirmacion">Confirmación</a>
+        <a href="#celebracion">Celebración</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <svg class="branch left" viewBox="0 0 180 300" aria-hidden="true">
+          <path d="M18 286C45 229 49 180 77 125S124 45 159 14M55 207C31 200 19 183 14 162M67 174c26-5 40-19 49-40M82 138c-24-4-37-17-43-36M105 96c25-1 41-13 52-34M124 64c-19-9-28-23-30-43"/>
+          <ellipse cx="19" cy="157" rx="7" ry="17" transform="rotate(-35 19 157)"/><ellipse cx="112" cy="130" rx="7" ry="18" transform="rotate(36 112 130)"/><ellipse cx="42" cy="96" rx="7" ry="18" transform="rotate(-36 42 96)"/><ellipse cx="152" cy="62" rx="7" ry="17" transform="rotate(37 152 62)"/><ellipse cx="96" cy="21" rx="7" ry="16" transform="rotate(-31 96 21)"/>
+        </svg>
+        <svg class="branch right" viewBox="0 0 180 300" aria-hidden="true">
+          <path d="M18 286C45 229 49 180 77 125S124 45 159 14M55 207C31 200 19 183 14 162M67 174c26-5 40-19 49-40M82 138c-24-4-37-17-43-36M105 96c25-1 41-13 52-34M124 64c-19-9-28-23-30-43"/>
+          <ellipse cx="19" cy="157" rx="7" ry="17" transform="rotate(-35 19 157)"/><ellipse cx="112" cy="130" rx="7" ry="18" transform="rotate(36 112 130)"/><ellipse cx="42" cy="96" rx="7" ry="18" transform="rotate(-36 42 96)"/><ellipse cx="152" cy="62" rx="7" ry="17" transform="rotate(37 152 62)"/><ellipse cx="96" cy="21" rx="7" ry="16" transform="rotate(-31 96 21)"/>
+        </svg>
+        <div class="hero-content">
+          <span class="eyebrow">Una invitación para celebrar</span>
+          <h1 id="hero-title">Lorena <span class="amp">&amp;</span> Angelo</h1>
+          <p class="hero-copy">Nos hace mucha ilusión compartir este día con las personas que queremos.</p>
+          <div class="date-chip">La fecha llegará muy pronto</div>
+          <div class="music-note" aria-label="La música de la invitación está pendiente de elegir"><span aria-hidden="true">♫</span><span>Música de la invitación · canción por elegir</span></div>
+        </div>
+        <a class="scroll-cue" href="#detalles">Descubrir<span></span></a>
+      </section>
+
+      <section class="section intro" id="detalles" aria-labelledby="details-title">
+        <div class="section-inner">
+          <span class="section-kicker">Con mucho cariño</span>
+          <h2 id="details-title">Nos casamos</h2>
+          <p>Estamos preparando un día muy especial y queremos vivirlo junto a vosotros. En cuanto tengamos todos los detalles, los compartiremos aquí.</p>
+          <div class="countdown-wrap">
+            <div class="countdown" aria-label="Fecha por confirmar">
+              <div class="count-unit"><span class="count-number">—</span><span class="count-label">Días</span></div>
+              <div class="count-unit"><span class="count-number">—</span><span class="count-label">Horas</span></div>
+              <div class="count-unit"><span class="count-number">—</span><span class="count-label">Minutos</span></div>
+              <div class="count-unit"><span class="count-number">—</span><span class="count-label">Segundos</span></div>
+            </div>
+            <p class="private-note">Primera versión · Fecha, horarios y lugares por confirmar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section details-section" aria-labelledby="events-title">
+        <div class="section-inner intro">
+          <span class="section-kicker">El gran día</span>
+          <h2 id="events-title">Nos encontraremos aquí</h2>
+          <p>Estamos dejando preparados los espacios para contaros dónde y cuándo nos vemos.</p>
+          <div class="event-grid">
+            <article class="event-card">
+              <span class="event-icon" aria-hidden="true">✧</span>
+              <h3>Ceremonia</h3>
+              <span class="pending">Detalles por confirmar</span>
+              <p class="event-note">Añadiremos aquí la hora, el lugar y las indicaciones para llegar.</p>
+              <span class="event-link" aria-disabled="true">Mapa próximamente</span>
+            </article>
+            <article class="event-card">
+              <span class="event-icon" aria-hidden="true">✧</span>
+              <h3>Celebración</h3>
+              <span class="pending">Detalles por confirmar</span>
+              <p class="event-note">Aquí encontraréis el horario y la dirección de la celebración.</p>
+              <span class="event-link" aria-disabled="true">Añadir al calendario después</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section rsvp-band" id="confirmacion" aria-labelledby="rsvp-title">
+        <div class="rsvp-card">
+          <div>
+            <span class="section-kicker">Nos encantará contar contigo</span>
+            <h2 id="rsvp-title">Confirma tu asistencia</h2>
+            <p>El formulario se activará cuando estén cerrados los datos de la boda.</p>
+          </div>
+          <span class="button is-pending" aria-disabled="true">Confirmación próximamente</span>
+        </div>
+      </section>
+
+      <section class="section intro" aria-labelledby="gallery-title">
+        <div class="section-inner">
+          <span class="section-kicker">Nuestra historia</span>
+          <h2 id="gallery-title">Unos recuerdos para compartir</h2>
+          <p>La galería de Lorena y Angelo irá aquí, con las fotos y el vídeo que elijan.</p>
+          <div class="gallery-grid" aria-label="Espacios reservados para fotografías y vídeo">
+            <div class="gallery-tile">Una foto especial<small>Foto</small></div>
+            <div class="gallery-tile">Un recuerdo de los dos<small>Foto</small></div>
+            <div class="gallery-tile">Vuestro vídeo, si os apetece<small>Vídeo</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section party-section" id="celebracion" aria-labelledby="party-title">
+        <div class="section-inner intro">
+          <span class="section-kicker">Para disfrutar juntos</span>
+          <h2 id="party-title">Algunos detalles de la fiesta</h2>
+          <p>Cuando lo tengamos decidido, añadiremos la información práctica que os ayude a disfrutar del día.</p>
+          <div class="info-grid">
+            <article class="info-card"><span class="symbol" aria-hidden="true">♫</span><h3>Música</h3><p>Podréis sugerir canciones para la fiesta.</p></article>
+            <article class="info-card"><span class="symbol" aria-hidden="true">❀</span><h3>Vestimenta</h3><p>Añadiremos el dress code, si lo hay.</p></article>
+            <article class="info-card"><span class="symbol" aria-hidden="true">♡</span><h3>Autobús y más</h3><p>Compartiremos horarios, paradas y otras indicaciones cuando estén confirmados.</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p class="footer-names">Lorena <span class="amp">&amp;</span> Angelo</p>
+      <p class="footer-note">Primera versión para revisar</p>
+    </footer>
+  </div>
+</body>
+</html>
