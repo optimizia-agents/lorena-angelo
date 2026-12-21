@@ -195,12 +195,83 @@
     #galeria .gallery-photo{height:clamp(230px,28vw,360px);min-height:0;margin:0}
     #galeria .gallery-photo img{width:100%;height:100%;min-height:0;object-fit:cover}
     @media(max-width:700px){#galeria .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}#galeria .gallery-video{width:100%;margin-bottom:.75rem}#galeria .gallery-video video{max-height:60svh}#galeria .gallery-photo{height:clamp(190px,56vw,270px)}}
+    /* Pulido general inspirado en la referencia Vintage. */
+    .entry-screen{isolation:isolate;overflow:hidden;background:linear-gradient(180deg,rgba(42,38,33,.36),rgba(42,38,33,.54)),url("assets/images/lorena-angelo-portada.jpeg") center/auto 100% no-repeat,#746b60}
+    .entry-screen:before{content:"";position:absolute;z-index:-1;inset:-24px;background:url("assets/images/lorena-angelo-portada.jpeg") center/cover no-repeat;filter:blur(20px) brightness(.66);transform:scale(1.05)}
+    .entry-card{position:relative;text-shadow:0 2px 16px #211b1466}
+    .entry-actions button{box-shadow:0 5px 18px #241d1233;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+    .entry-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #241d1240}
+    #inicio .hero-branch{width:clamp(260px,31vw,470px);color:rgba(251,247,237,.94);filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
+    #inicio .hero-branch svg{stroke-width:1.05}
+    #inicio .hero-branch svg .leaf{fill:rgba(248,245,233,.045);transition:fill .8s ease}
+    #inicio .hero-branch svg .vein{stroke:rgba(251,247,237,.74);stroke-width:.7}
+    #inicio .hero-branch-left{top:-3%;left:-3%;transform-origin:5% 5%;animation:branch-sway-left 6.8s ease-in-out infinite alternate}
+    #inicio .hero-branch-right{right:-3%;bottom:-2%;transform:rotate(180deg);transform-origin:95% 95%;animation:branch-sway-right 7.4s ease-in-out -1.6s infinite alternate}
+    @keyframes branch-sway-left{0%,100%{transform:rotate(-1deg) translate3d(0,0,0)}50%{transform:rotate(3deg) translate3d(6px,3px,0)}}
+    @keyframes branch-sway-right{0%,100%{transform:rotate(179deg) translate3d(0,0,0)}50%{transform:rotate(175deg) translate3d(-6px,-3px,0)}}
+    #inicio .heart-seal{animation:seal-gentle-pulse 2.8s ease-in-out infinite}
+    #inicio .heart-seal:before{animation:none}
+    #inicio .hero-wave{height:clamp(210px,25vw,300px)}
+    #detalles .countdown-medallion{box-shadow:0 0 0 5px var(--cream),0 0 0 6px #c9b18a,0 0 0 11px var(--cream),0 0 0 12px #d5c7aa,0 0 0 18px var(--cream),0 0 0 19px #e4d8c2,0 12px 30px #443a291c}
+    .event-divider{height:190px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 180' preserveAspectRatio='none'%3E%3Cpath d='M-10 45C180 2 337 126 536 72S886 25 1092 85s312 72 518-31M-10 119C211 174 378 31 582 90s344 82 548 8 324-78 480 15M-10 82C230 47 371 145 604 81s342-49 554 13 308 62 462-10' fill='none' stroke='%23b5ad99' stroke-width='2'/%3E%3C/svg%3E");background-size:100% 100%}
+    .event-seal{border-color:#d6d8d1;box-shadow:0 7px 22px #25231e20,0 0 0 7px #fcf6f1,0 0 0 8px #d6d8d1}
+    .event-card h3{min-width:0;padding-inline:2.4rem}
+    .event-card .text-link{min-width:190px}
+    #galeria,.party,.share{background-color:#e4eee8;background-image:url("assets/images/botanical-pattern.svg");background-size:430px 340px}
+    #galeria{margin-top:0;padding-top:clamp(6rem,9vw,8rem)}
+    #galeria:before,.party:before{height:135px;top:-105px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 160' preserveAspectRatio='none'%3E%3Cpath d='M0 94C146 18 261 36 414 76S682 143 837 76 1073 28 1200 65v95H0Z' fill='%23e4eee8'/%3E%3Cpath d='M0 103C146 27 261 45 414 85s268 67 423 0 236-48 363-11' fill='none' stroke='%23c9b18a' stroke-width='2'/%3E%3Cpath d='M0 118C189 50 292 57 461 99s265 55 418-3 222-46 321-13' fill='none' stroke='%23d1d9d2' stroke-width='1.3'/%3E%3C/svg%3E")}
+    #galeria .section-heading:after{content:"✿";display:block;margin:1.15rem auto 0;color:var(--gold-dark);font-size:1.4rem}
+    #galeria .gallery-video{width:min(100%,760px);padding:10px 10px 14px;border:0;border-bottom:0;transform:rotate(-.35deg);box-shadow:0 12px 28px #35312a25}
+    #galeria .gallery-video figcaption{padding-top:.65rem}
+    #galeria .gallery-photo{padding:9px 9px 0;border:0;border-bottom:0;background:#fff;box-shadow:0 10px 24px #35312a24}
+    #galeria .gallery-photo:nth-of-type(2){transform:rotate(-1deg)}
+    #galeria .gallery-photo:nth-of-type(3){transform:rotate(1deg)}
+    #galeria .gallery-photo:nth-of-type(4){transform:rotate(-.65deg)}
+    #galeria .gallery-photo:nth-of-type(5){transform:rotate(.8deg)}
+    @media(hover:hover){#galeria .gallery-video:hover{transform:translateY(-4px) rotate(0)}#galeria .gallery-photo:hover{transform:translateY(-7px) rotate(0)}}
+    @media(max-width:700px){
+      #inicio .hero-branch{width:clamp(215px,61vw,330px)}
+      #inicio .hero-branch-left{top:-2%;left:-15%;animation:branch-mobile-left 7.2s ease-in-out infinite alternate}
+      #inicio .hero-branch-right{right:-15%;bottom:-2%;animation:branch-mobile-right 7.8s ease-in-out -1.3s infinite alternate}
+      @keyframes branch-mobile-left{0%,100%{transform:rotate(-1deg) translate3d(0,0,0)}50%{transform:rotate(4deg) translate3d(5px,2px,0)}}
+      @keyframes branch-mobile-right{0%,100%{transform:rotate(179deg) translate3d(0,0,0)}50%{transform:rotate(175deg) translate3d(-5px,-2px,0)}}
+      #inicio .hero-branch svg{stroke-width:1.25}
+      .event-divider{height:140px;margin:0 -1.25rem}
+      .event-seal{width:78px;height:78px}
+      #galeria{padding-top:6rem}
+      #galeria .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+      #galeria .gallery-video{grid-column:1/-1;width:100%;margin-bottom:.7rem}
+      #galeria .gallery-photo{grid-column:auto;height:clamp(205px,58vw,290px);padding:6px 6px 0}
+      #galeria .gallery-photo:nth-of-type(2){grid-column:1/-1;height:clamp(270px,82vw,410px)}
+      #galeria .gallery-photo:nth-of-type(5){grid-column:1/-1;height:clamp(270px,82vw,410px)}
+    }
+    @media(prefers-reduced-motion:reduce){#inicio .hero-branch{animation:none}#inicio .heart-seal{animation:none}}
   </style>
 </head>
 <body class="locked">
   <div class="page-shell">
     <main>
-      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-portada.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 320 340"><g><path d="M16 330C73 272 83 209 121 150S207 59 299 15"/><path d="M69 268C39 262 21 244 21 222c27 5 47 20 57 43Z"/><path d="M68 266Q45 246 21 222M53 253l-20-2M61 260l-16 5"/><path d="M91 218c29-26 56-30 79-16-18 25-43 34-74 23Z"/><path d="M94 221q35-18 76-19m-48 9 8-17m9 14 18-11m-35 19 3 16"/><path d="M119 157C89 151 72 132 72 106c29 8 48 24 55 48Z"/><path d="M124 154q-27-23-52-48m33 31-4-23m13 34-21-5"/><path d="M158 121c4-32 22-53 49-58 2 29-10 52-40 67Z"/><path d="M162 124q17-34 45-61m-34 43 2-23m8 10 16-11m-23 32 19 2"/><path d="M205 78c-26-18-35-42-27-65 27 17 40 39 34 66Z"/><path d="M209 76q-11-34-31-63m19 39 13-16m-17 5 1-19"/><path d="M246 47c15-28 39-39 64-32-12 27-32 41-60 39Z"/><path d="M249 50q27-24 59-35m-39 27 8-20m4 17 19-9"/></g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 320 340"><g><path d="M304 329c-57-57-67-120-105-180S113 59 21 15"/><path d="M251 267c30-6 48-24 48-46-27 5-47 20-57 43Z"/><path d="M252 265q23-20 47-44m-32 22 20-2m-28 9 16 5"/><path d="M229 217c-29-26-56-30-79-16 18 25 43 34 74 23Z"/><path d="M226 220q-35-18-76-19m48 9-8-17m-9 14-18-11m35 19-3 16"/><path d="M201 156c30-6 47-25 47-51-29 8-48 24-55 48Z"/><path d="M196 153q27-23 52-48m-33 31 4-23m-13 34 21-5"/><path d="M162 120c-4-32-22-53-49-58-2 29 10 52 40 67Z"/><path d="M158 123q-17-34-45-61m34 43-2-23m-8 10-16-11m23 32-19 2"/><path d="M115 77c26-18 35-42 27-65-27 17-40 39-34 66Z"/><path d="M111 75q11-34 31-63m-19 39-13-16m17 5-1-19"/><path d="M74 46C59 18 35 7 10 14c12 27 32 41 60 39Z"/><path d="M71 49Q44 25 12 14m39 27-8-20m-4 17L20 29"/></g></svg></div><div class="hero-content"><span class="hero-date">13.03.2027</span><h1 id="hero-title"><span class="name">Lorena</span><span class="heart-seal" aria-label="y"><span>&amp;</span></span><span class="name">Angelo</span></h1><p class="hero-quote">Nos hace mucha ilusión celebrar este día con las personas que queremos.</p><p class="hero-scroll">Desliza para descubrir<span aria-hidden="true">⌄</span></p></div></section>
+      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-portada.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 420 460"><g>
+<path class="stem" d="M8 452C79 389 91 318 127 252S214 113 408 8"/>
+<path class="leaf" d="M115 275C66 275 30 246 18 204c48 4 83 23 106 60Z"/><path class="vein" d="M122 267Q76 242 18 204M76 242l-19-25m42 41-6-29m-27 4-22 3"/>
+<path class="leaf" d="M147 220C109 189 103 146 126 109c34 31 48 68 33 104Z"/><path class="vein" d="M153 216Q142 158 126 109m16 54-22-17m28 44-27-7"/>
+<path class="leaf" d="M185 163C191 113 226 80 273 78c-9 47-37 79-83 92Z"/><path class="vein" d="M188 166Q224 114 273 78m-28 21 3 28m-31-3 20 18"/>
+<path class="leaf" d="M95 330C52 321 27 289 25 250c43 12 72 35 82 71Z"/><path class="vein" d="M107 326Q66 292 25 250m34 35 1-24m24 48-6-25"/>
+<path class="leaf" d="M220 119C188 80 189 38 216 7c28 37 37 75 13 111Z"/><path class="vein" d="M225 117Q222 62 216 7m3 38-20-15m22 45 18-21"/>
+<path class="leaf" d="M270 91C271 49 296 19 336 10c-4 40-25 68-63 81Z"/><path class="vein" d="M273 94Q301 48 336 10m-21 23 5 23m-30 0 17 15"/>
+<path class="leaf" d="M55 400C20 384 5 353 12 319c34 18 54 43 53 75Z"/><path class="vein" d="M66 397Q37 357 12 319m17 24 0-19m21 44-3-22"/>
+<path class="leaf" d="M314 55C311 25 326 6 353 0c2 28-8 47-31 60Z"/><path class="vein" d="M316 57Q333 25 353 0m-15 17 4 18m-20 1 11 12"/>
+</g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 420 460"><g>
+<path class="stem" d="M8 452C79 389 91 318 127 252S214 113 408 8"/>
+<path class="leaf" d="M115 275C66 275 30 246 18 204c48 4 83 23 106 60Z"/><path class="vein" d="M122 267Q76 242 18 204M76 242l-19-25m42 41-6-29m-27 4-22 3"/>
+<path class="leaf" d="M147 220C109 189 103 146 126 109c34 31 48 68 33 104Z"/><path class="vein" d="M153 216Q142 158 126 109m16 54-22-17m28 44-27-7"/>
+<path class="leaf" d="M185 163C191 113 226 80 273 78c-9 47-37 79-83 92Z"/><path class="vein" d="M188 166Q224 114 273 78m-28 21 3 28m-31-3 20 18"/>
+<path class="leaf" d="M95 330C52 321 27 289 25 250c43 12 72 35 82 71Z"/><path class="vein" d="M107 326Q66 292 25 250m34 35 1-24m24 48-6-25"/>
+<path class="leaf" d="M220 119C188 80 189 38 216 7c28 37 37 75 13 111Z"/><path class="vein" d="M225 117Q222 62 216 7m3 38-20-15m22 45 18-21"/>
+<path class="leaf" d="M270 91C271 49 296 19 336 10c-4 40-25 68-63 81Z"/><path class="vein" d="M273 94Q301 48 336 10m-21 23 5 23m-30 0 17 15"/>
+<path class="leaf" d="M55 400C20 384 5 353 12 319c34 18 54 43 53 75Z"/><path class="vein" d="M66 397Q37 357 12 319m17 24 0-19m21 44-3-22"/>
+<path class="leaf" d="M314 55C311 25 326 6 353 0c2 28-8 47-31 60Z"/><path class="vein" d="M316 57Q333 25 353 0m-15 17 4 18m-20 1 11 12"/>
+</g></svg></div><div class="hero-content"><span class="hero-date">13.03.2027</span><h1 id="hero-title"><span class="name">Lorena</span><span class="heart-seal" aria-label="y"><span>&amp;</span></span><span class="name">Angelo</span></h1><p class="hero-quote">Nos hace mucha ilusión celebrar este día con las personas que queremos.</p><p class="hero-scroll">Desliza para descubrir<span aria-hidden="true">⌄</span></p></div></section>
       <section class="section" id="detalles" aria-labelledby="details-title"><div class="section-inner"><div class="countdown-medallion"><h2 class="section-title" id="details-title">Faltan</h2><div class="countdown" aria-label="Cuenta atrás para la boda"><div class="count"><strong data-unit="days">—</strong><span>Días</span></div><div class="count"><strong data-unit="hours">—</strong><span>Horas</span></div><div class="count"><strong data-unit="minutes">—</strong><span>Minutos</span></div><div class="count"><strong data-unit="seconds">—</strong><span>Segundos</span></div></div><span class="countdown-heart" aria-hidden="true">♥</span></div><div class="guest-invite"><span class="guest-number">♡</span><h3>INVITADOS</h3><p>Aquí aparecerán los nombres de cada invitado cuando preparemos las invitaciones personalizadas.</p><p class="guest-welcome">Nos hace mucha ilusión compartir este momento contigo. ¡Te esperamos!</p></div></div></section>
       <section class="section events" id="eventos" aria-labelledby="events-title"><div class="section-inner"><div class="section-heading"><span class="kicker">El gran día</span><h2 class="section-title" id="events-title">Nos encontraremos aquí</h2><p class="copy">Estamos preparando cada detalle para compartirlo contigo.</p></div><div class="event-divider" aria-hidden="true"><span class="event-seal"><svg viewBox="0 0 48 48"><circle cx="18" cy="26" r="11"/><circle cx="30" cy="26" r="11"/><path d="M22 8c0-4 5-4 5 0s-5 4-5 0z"/></svg></span><span class="event-seal"><svg viewBox="0 0 48 48"><path d="M9 35l17-17M12 37l4-1-3-3-1 4zM25 14l3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM34 34l2-4 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg></span></div><div class="event-grid"><article class="event-card"><span class="ornament" aria-hidden="true">♡</span><h3>Ceremonia</h3><h4>Día</h4><p>13 de marzo de 2027</p><p class="pending">Hora por confirmar</p><h4>Lugar</h4><p class="pending">Lugar por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article><article class="event-card"><span class="ornament" aria-hidden="true">♡</span><h3>Celebración</h3><h4>Día</h4><p>13 de marzo de 2027</p><h4>Lugar</h4><p class="pending">Lugar y horario por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article></div></div></section>
       <section class="section rsvp" id="confirmacion" aria-labelledby="rsvp-title"><div class="rsvp-card"><h2 id="rsvp-title">Confirmación de asistencia</h2><p>Es importante que nos confirmes tu asistencia.</p><span class="pill" aria-disabled="true">Confirmar asistencia · Próximamente</span></div></section>
