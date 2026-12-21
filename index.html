@@ -343,8 +343,8 @@
       #inicio .hero-photo{object-fit:contain;object-position:center 42%;}
       #inicio .hero-backdrop{background-position:center 42%;}
       #inicio .hero-content{width:100%;margin:0;padding:1.2rem .15rem 1.7rem;}
-      #inicio .hero-date{gap:.65rem;font-size:1.05rem;transform:translateY(-170px);}
-      #inicio h1{display:flex;flex-direction:column;align-items:center;gap:.12rem;width:100%;margin:.9rem auto .9rem;padding:0 0 1rem;font-size:clamp(3.25rem,14vw,4.15rem);line-height:.9;letter-spacing:-.055em;transform:translateY(-170px);}
+      #inicio .hero-date{gap:.65rem;font-size:1.05rem;}
+      #inicio h1{display:flex;flex-direction:column;align-items:center;gap:.12rem;width:100%;margin:.9rem auto .9rem;padding:0 0 1rem;font-size:clamp(3.25rem,14vw,4.15rem);line-height:.9;letter-spacing:-.055em;}
       #inicio h1 .name{white-space:nowrap;}
       #inicio .heart-seal{width:3.1rem;height:3.1rem;margin:.28rem 0;font-size:2rem;}
       #inicio .heart-seal:before{width:3rem;height:3rem;}
@@ -360,9 +360,9 @@
     @media(max-width:700px){
       #inicio .heart-seal{animation:none!important;transform:none!important;}
       #inicio .heart-seal span{display:inline-block;animation:none!important;transform:none!important;}
-      #inicio .heart-seal:before{transform-origin:50% 58%;animation:mobile-heartbeat 2.2s ease-in-out infinite!important;}
+      #inicio .heart-seal:before{transform-origin:50% 62%;animation:mobile-heartbeat 2s cubic-bezier(.36,.07,.19,.97) infinite!important;}
     }
-    @keyframes mobile-heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.09)}28%{transform:scale(1)}40%{transform:scale(1.05)}54%{transform:scale(1)} }
+    @keyframes mobile-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.16)}16%{transform:scale(1)}23%{transform:scale(1.09)}33%{transform:scale(1)} }
     @media(max-width:700px){
       #inicio .heart-seal{width:5rem;height:5rem;margin:.2rem 0;font-size:2.65rem;}
       #inicio .heart-seal:before{font-size:5rem!important;}
