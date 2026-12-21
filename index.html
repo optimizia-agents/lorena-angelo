@@ -321,6 +321,21 @@
     #galeria .section-heading:after{content:"";width:34px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24' fill='none' stroke='%23a3916a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h6l2-3h10l2 3h6v14H3z'/%3E%3Ccircle cx='16' cy='14' r='4'/%3E%3C/svg%3E") center/contain no-repeat;font-size:0}
     #galeria .gallery-photo{padding:10px 10px 48px}
     @media(max-width:700px){#galeria .gallery-photo{padding:8px 8px 40px}}
+
+    /* La ilustración se dibuja hoja a hoja al abrir la invitación. */
+    body.locked #inicio .sprig path{stroke-dasharray:1300;stroke-dashoffset:1300;opacity:0}
+    body.invitation-open #inicio .sprig .stem{animation:leaf-line-in 1.15s ease-out both}
+    body.invitation-open #inicio .sprig .leaf,body.invitation-open #inicio .sprig .vein{animation:leaf-line-in 1.05s ease-out both}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(2),body.invitation-open #inicio .sprig .vein:nth-of-type(3){animation-delay:.08s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(4),body.invitation-open #inicio .sprig .vein:nth-of-type(5){animation-delay:.24s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(6),body.invitation-open #inicio .sprig .vein:nth-of-type(7){animation-delay:.4s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(8),body.invitation-open #inicio .sprig .vein:nth-of-type(9){animation-delay:.56s}
+    body.invitation-open #inicio .sprig .leaf:nth-of-type(10),body.invitation-open #inicio .sprig .vein:nth-of-type(11){animation-delay:.72s}
+    @keyframes leaf-line-in{from{stroke-dashoffset:1300;opacity:0}to{stroke-dashoffset:0;opacity:.94}}
+    #galeria,.party,.share{background-position:center -48px}
+    #galeria.is-visible,.party.is-visible,.share.is-visible{animation:botanical-settle 1.05s cubic-bezier(.2,.7,.2,1) forwards}
+    @keyframes botanical-settle{from{background-position:center -48px}to{background-position:center 0}}
+    @media(prefers-reduced-motion:reduce){body.locked #inicio .sprig path{stroke-dasharray:none;stroke-dashoffset:0;opacity:1}body.invitation-open #inicio .sprig path{animation:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:1}#galeria.is-visible,.party.is-visible,.share.is-visible{animation:none;background-position:center 0}}
   </style>
 </head>
 <body class="locked">
@@ -364,14 +379,14 @@
     if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);
     const audio=document.getElementById('background-music');const entry=document.getElementById('entry-screen');const musicToggle=document.getElementById('music-toggle');const weddingDate=new Date('2027-03-13T16:00:00+01:00');
     function updateCountdown(){const remaining=Math.max(0,weddingDate-Date.now());const values={days:Math.floor(remaining/86400000),hours:Math.floor(remaining/3600000)%24,minutes:Math.floor(remaining/60000)%60,seconds:Math.floor(remaining/1000)%60};for(const [unit,value] of Object.entries(values)){const element=document.querySelector(`[data-unit="${unit}"]`);if(element)element.textContent=String(value).padStart(2,'0')}}
-    function leaveEntry(){entry.classList.add('leaving');document.body.classList.remove('locked');musicToggle.hidden=false;window.setTimeout(()=>{entry.hidden=true},680)}
+    function leaveEntry(){entry.classList.add('leaving');document.body.classList.remove('locked');document.body.classList.add('invitation-open');musicToggle.hidden=false;window.setTimeout(()=>{entry.hidden=true},680)}
     function setMusicState(playing){musicToggle.setAttribute('aria-label',playing?'Pausar música':'Reproducir música');musicToggle.title=playing?'Pausar música':'Reproducir música'}
     document.getElementById('enter-with-music').addEventListener('click',async()=>{leaveEntry();try{await audio.play();setMusicState(true)}catch{setMusicState(false)}});
     document.getElementById('enter-without-music').addEventListener('click',()=>{leaveEntry();setMusicState(false)});
     musicToggle.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();setMusicState(true)}catch{setMusicState(false)}}else{audio.pause();setMusicState(false)}});
     const proposalVideo=document.querySelector('#galeria .gallery-video video');
     if(proposalVideo){proposalVideo.muted=true;proposalVideo.addEventListener('volumechange',()=>{if(!proposalVideo.muted)proposalVideo.muted=true});if('IntersectionObserver' in window){const proposalObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting&&entry.intersectionRatio>=.5){if(proposalVideo.paused){proposalVideo.muted=true;proposalVideo.play().catch(()=>{})}}else if(!entry.isIntersecting){proposalVideo.pause()}})},{threshold:[0,.5]});proposalObserver.observe(proposalVideo)}}
-    const revealTargets=document.querySelectorAll('.guest-invite,.event-seal,.event-card,.rsvp-card,.gallery-photo,.gallery-placeholder,.party-card,.gifts .section-inner,.share,.footer');
+    const revealTargets=document.querySelectorAll('.guest-invite,.event-seal,.event-card,.rsvp-card,#galeria,.gallery-photo,.gallery-placeholder,.party,.party-card,.gifts .section-inner,.share,.footer');
     revealTargets.forEach((element,index)=>{element.classList.add('reveal');element.style.setProperty('--reveal-delay',`${(index%3)*110}ms`)});
     if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.14,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(element=>revealObserver.observe(element))}else{revealTargets.forEach(element=>element.classList.add('is-visible'))}
     const hero=document.querySelector('.hero');const pointerCards=document.querySelectorAll('.party-card');const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
