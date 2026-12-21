@@ -306,7 +306,7 @@
     }
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch,#inicio .heart-seal:before,#entry-screen .entry-heart{animation:none}}
     /* Ramas finas en las esquinas, con movimiento lento alrededor del tallo. */
-    #inicio .hero-branch{width:clamp(300px,26vw,470px);color:rgba(250,246,236,.68);filter:none}
+    #inicio .hero-branch{width:clamp(260px,20vw,360px);color:rgba(250,246,236,.68);filter:none}
     #inicio .hero-branch svg{display:block;width:100%;height:auto;overflow:visible;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
     #inicio .hero-branch .stem{fill:none;stroke-width:1.55;opacity:.9}
     #inicio .hero-branch .leaf{fill:none;stroke-width:1.55;opacity:.94}
@@ -322,6 +322,7 @@
     #galeria .gallery-photo{padding:10px 10px 48px}
     @media(max-width:700px){#galeria .gallery-photo{padding:8px 8px 40px}}
 
+    @media(max-width:700px){#inicio .hero-branch{width:clamp(245px,75vw,325px)}}
     /* La ilustración se dibuja hoja a hoja al abrir la invitación. */
     body.locked #inicio .sprig path{stroke-dasharray:1300;stroke-dashoffset:1300;opacity:0}
     body.invitation-open #inicio .sprig .stem{animation:leaf-line-in 1.15s ease-out both}
