@@ -104,12 +104,12 @@
     @keyframes scroll-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
     @media(prefers-reduced-motion:reduce){.entry-card,.hero-scroll span{animation:none}}
     .entry-screen{background:linear-gradient(180deg,rgba(48,42,34,.5),rgba(48,42,34,.64)),url("assets/images/lorena-angelo-atardecer.jpeg") center 38%/cover no-repeat;backdrop-filter:none}
-    .hero{--pointer-x:0px;--pointer-y:0px;--content-x:0px;--content-y:0px;background-position:center calc(36% + var(--pointer-y));transition:background-position .45s ease-out}
+    .hero{--pointer-x:0px;--pointer-y:0px;--content-x:0px;--content-y:0px;background-image:url("assets/images/lorena-angelo-portada.jpeg"),url("assets/images/lorena-angelo-portada.jpeg");background-size:auto 100%,cover;background-repeat:no-repeat;background-position:calc(50% + var(--pointer-x)) calc(50% + var(--pointer-y)),center calc(36% + var(--pointer-y));transition:background-position .45s ease-out}
     .hero:before{background-position:center,calc(16px + var(--pointer-x)) calc(16px + var(--pointer-y)),calc(100% - 16px - var(--pointer-x)) calc(100% - 16px - var(--pointer-y));transition:background-position .5s ease-out}
     .hero-content{transform:translate3d(var(--content-x),var(--content-y),0);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
     .party-card{--tilt-x:0deg;--tilt-y:0deg;transform:perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x));transition:transform .35s ease-out,box-shadow .45s ease}
     .party-card:hover{transform:perspective(900px) rotateX(var(--tilt-y)) rotateY(var(--tilt-x)) translateY(-6px)}
-    @media(max-width:700px){.hero{background-size:auto 135%;background-position:center top}.hero:before{background-position:center,left 12px top 12px,right 12px bottom 12px}.hero-content{transform:none}}
+    @media(max-width:700px){.hero{background-size:auto 100%,cover;background-position:center center,center 36%}.hero:before{background-position:center,left 12px top 12px,right 12px bottom 12px}.hero-content{transform:none}}
     @media(prefers-reduced-motion:reduce){.hero,.hero:before,.hero-content,.party-card{transition:none}}
   </style>
 </head>
