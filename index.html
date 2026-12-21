@@ -314,10 +314,10 @@
     #inicio .hero-branch svg .twig{fill:none;stroke:currentColor;stroke-width:.85;stroke-linecap:round}
     #inicio .hero-branch svg .bud{fill:rgba(248,245,233,.08);stroke-width:.85}
     #inicio .hero-branch-left{z-index:3;top:1%;left:1%;transform-origin:5% 98%;animation:branch-sway-left 6.2s ease-in-out infinite alternate}
-    #inicio .hero-branch-right{z-index:3;right:0;bottom:0;animation:branch-float-right 6.7s ease-in-out -1.4s infinite alternate}
+    #inicio .hero-branch-right{z-index:3;right:auto;left:calc(100% - clamp(260px,24vw,360px));bottom:0;animation:branch-float-right 6.7s ease-in-out -1.4s infinite alternate}
     @keyframes branch-sway-left{0%,100%{transform:rotate(-1.5deg) translate3d(0,0,0)}50%{transform:rotate(2.7deg) translate3d(6px,1px,0)}}
     @keyframes branch-float-right{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,5px,0)}}
-    @media(max-width:700px){#inicio .hero-branch{width:clamp(188px,50vw,250px)}#inicio .hero-branch-left{top:1%;left:1%;transform-origin:5% 98%}#inicio .hero-branch-right{right:0;bottom:0}}
+    @media(max-width:700px){#inicio .hero-branch{width:clamp(188px,50vw,250px)}#inicio .hero-branch-left{top:1%;left:1%;transform-origin:5% 98%}#inicio .hero-branch-right{right:auto;left:calc(100% - clamp(188px,50vw,250px));bottom:0}}
     #galeria,.party,.share{background-size:820px 650px}
     #galeria .section-heading:after{content:"";width:34px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24' fill='none' stroke='%23a3916a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h6l2-3h10l2 3h6v14H3z'/%3E%3Ccircle cx='16' cy='14' r='4'/%3E%3C/svg%3E") center/contain no-repeat;font-size:0}
     #galeria .gallery-photo{padding:10px 10px 48px}
