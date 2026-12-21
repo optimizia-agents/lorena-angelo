@@ -344,7 +344,7 @@
       #inicio .hero-backdrop{background-position:center 42%;}
       #inicio .hero-content{width:100%;margin:0;padding:1.2rem .15rem 1.7rem;}
       #inicio .hero-date{gap:.65rem;font-size:1.05rem;transform:translateY(-12px);}
-      #inicio h1{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:clamp(.05rem,1vw,.3rem);width:100%;margin:.9rem auto .9rem;padding:0 0 1rem;font-size:clamp(1.8rem,8vw,2.8rem);line-height:1;letter-spacing:-.055em;transform:translateY(12px);}
+      #inicio h1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;width:100%;margin:.9rem auto .9rem;padding:0 0 1rem;font-size:clamp(3rem,15vw,3.8rem);line-height:.9;letter-spacing:-.055em;transform:translateY(12px);}
       #inicio h1 .name{white-space:nowrap;}
       #inicio .heart-seal{width:3.1rem;height:3.1rem;margin:.28rem 0;font-size:2rem;}
       #inicio .heart-seal:before{width:3rem;height:3rem;}
@@ -372,7 +372,9 @@
     @media(max-width:700px){
       #inicio .hero-photo{object-position:center 42%}
       #inicio .hero-backdrop{background-position:center 42%}
-      #inicio .hero-wave{z-index:1;height:clamp(90px,18vw,120px);}
+      #inicio .hero-wave{display:none;}
+      #detalles:before{content:"";display:block;position:absolute;z-index:0;top:-104px;right:0;left:0;height:120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 12C135 30 205 108 365 119S650 42 810 58s263 102 390 80v62H0Z' fill='%23dfeae5'/%3E%3Cpath d='M0 128C170 147 233 184 390 185s300-62 455-65 225 42 355 47v33H0Z' fill='%23fcf6f1'/%3E%3Cpath d='M0 12C135 30 205 108 365 119S650 42 810 58s263 102 390 80M0 128C170 147 233 184 390 185s300-62 455-65 225 42 355 47' fill='none' stroke='%23c9b18a' stroke-width='2'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;}
+      #detalles .section-inner{position:relative;z-index:1;}
     }
     #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 2.4s cubic-bezier(.36,.07,.19,.97) infinite;}
     @keyframes entry-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.11)}16%{transform:scale(1)}23%{transform:scale(1.06)}33%{transform:scale(1)}}
