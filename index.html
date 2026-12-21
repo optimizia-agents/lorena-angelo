@@ -337,6 +337,26 @@
     #galeria.is-visible,.party.is-visible,.share.is-visible{animation:botanical-settle 1.05s cubic-bezier(.2,.7,.2,1) forwards}
     @keyframes botanical-settle{from{background-position:center -48px}to{background-position:center 0}}
     @media(prefers-reduced-motion:reduce){body.locked #inicio .sprig path{stroke-dasharray:none;stroke-dashoffset:0;opacity:1}body.invitation-open #inicio .sprig path{animation:none;stroke-dasharray:none;stroke-dashoffset:0;opacity:1}#galeria.is-visible,.party.is-visible,.share.is-visible{animation:none;background-position:center 0}}
+    /* Portada móvil: composición vertical, retrato completo y ramas ligeras en las esquinas. */
+    @media(max-width:700px){
+      #inicio{min-height:100svh;padding:2.4rem 1rem 2.1rem;}
+      #inicio .hero-photo{object-fit:contain;object-position:center 42%;}
+      #inicio .hero-backdrop{background-position:center 42%;}
+      #inicio .hero-content{width:100%;margin:0;padding:1.2rem .15rem 1.7rem;}
+      #inicio .hero-date{gap:.65rem;font-size:1.05rem;}
+      #inicio h1{display:flex;flex-direction:column;align-items:center;gap:.12rem;width:100%;margin:.9rem auto .9rem;padding:0 0 1rem;font-size:clamp(3.25rem,14vw,4.15rem);line-height:.9;letter-spacing:-.055em;}
+      #inicio h1 .name{white-space:nowrap;}
+      #inicio .heart-seal{width:3.1rem;height:3.1rem;margin:.28rem 0;font-size:2rem;}
+      #inicio .heart-seal:before{width:3rem;height:3rem;}
+      #inicio .hero-quote{max-width:21rem;margin:1.1rem auto 0;font-size:1.05rem;line-height:1.5;}
+      #inicio .hero-scroll{margin-top:1.25rem;font-size:.57rem;}
+      #inicio .hero-wave{height:clamp(105px,29vw,145px);}
+      #inicio .hero-branch{width:clamp(205px,54vw,235px);color:rgba(250,246,236,.72);}
+      #inicio .hero-branch-left{top:-18px;left:-28px;transform-origin:95% 5%;animation:branch-mobile-sway-left 5.8s ease-in-out infinite alternate;}
+      #inicio .hero-branch-right{right:-35px;bottom:24px;transform-origin:95% 95%;animation:branch-mobile-sway-right 6.4s ease-in-out -1.2s infinite alternate;}
+    }
+    @keyframes branch-mobile-sway-left{from{transform:rotate(-2.2deg) translate3d(-2px,0,0)}to{transform:rotate(2.6deg) translate3d(6px,3px,0)}}
+    @keyframes branch-mobile-sway-right{from{transform:rotate(2.2deg) translate3d(2px,0,0)}to{transform:rotate(-2.6deg) translate3d(-6px,3px,0)}}
   </style>
 </head>
 <body class="locked">
