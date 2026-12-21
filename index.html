@@ -313,8 +313,8 @@
     #inicio .hero-branch svg .vein{stroke:rgba(251,247,237,.82);stroke-width:.62}
     #inicio .hero-branch svg .twig{fill:none;stroke:currentColor;stroke-width:.85;stroke-linecap:round}
     #inicio .hero-branch svg .bud{fill:rgba(248,245,233,.08);stroke-width:.85}
-    #inicio .hero-branch-left{top:1%;left:1%;transform-origin:5% 98%;animation:branch-sway-left 6.2s ease-in-out infinite alternate}
-    #inicio .hero-branch-right{right:0;bottom:0;animation:branch-float-right 6.7s ease-in-out -1.4s infinite alternate}
+    #inicio .hero-branch-left{z-index:3;top:1%;left:1%;transform-origin:5% 98%;animation:branch-sway-left 6.2s ease-in-out infinite alternate}
+    #inicio .hero-branch-right{z-index:3;right:0;bottom:0;animation:branch-float-right 6.7s ease-in-out -1.4s infinite alternate}
     @keyframes branch-sway-left{0%,100%{transform:rotate(-1.5deg) translate3d(0,0,0)}50%{transform:rotate(2.7deg) translate3d(6px,1px,0)}}
     @keyframes branch-float-right{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,5px,0)}}
     @media(max-width:700px){#inicio .hero-branch{width:clamp(188px,50vw,250px)}#inicio .hero-branch-left{top:1%;left:1%;transform-origin:5% 98%}#inicio .hero-branch-right{right:0;bottom:0}}
