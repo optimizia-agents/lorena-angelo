@@ -97,6 +97,12 @@
     @media(hover:hover){.gallery-photo:hover,.gallery-placeholder:hover{transform:translateY(-8px) rotate(0);box-shadow:0 16px 30px #35312a2c}.party-card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #3c493f1e}}
     @media(max-width:700px){.hero-content{width:100%}h1{font-size:clamp(2.65rem,9vw,4.1rem)}.events{padding-top:.4rem}.event-divider{height:115px;margin:0 -1.25rem}.event-seal{width:94px;height:94px}.event-seal svg{width:48px;height:48px}.event-grid{gap:.4rem}.event-card h3{font-size:1.7rem}.gallery{margin-top:1rem}.gallery-grid{grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}.gallery-photo{grid-column:1/-1;height:clamp(330px,90vw,460px)}.gallery-placeholder{height:220px;font-size:1.1rem}.gallery-placeholder:before{width:62px;height:62px;font-size:1.5rem}.party-grid{width:100%;gap:3.8rem;margin-top:4.2rem}.party-card{min-height:0;padding:1.6rem 1.2rem}.party-card .symbol{width:78px;height:78px}.party-card .symbol svg{width:46px;height:46px}.reveal{transform:translateY(16px)}}
     @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.gallery-photo,.gallery-placeholder,.party-card,.event-seal{transition:none}}
+    .entry-screen{background:rgba(78,65,49,.82);backdrop-filter:blur(3px)}
+    .entry-card{animation:entry-arrive .9s cubic-bezier(.2,.7,.2,1) both}
+    .hero-scroll span{animation:scroll-nudge 1.7s ease-in-out infinite}
+    @keyframes entry-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scroll-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+    @media(prefers-reduced-motion:reduce){.entry-card,.hero-scroll span{animation:none}}
   </style>
 </head>
 <body class="locked">
