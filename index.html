@@ -377,6 +377,9 @@
       #inicio .hero-wave:before{top:0;}
       #inicio .hero-wave:after{top:14px;opacity:.82;}
     }
+    #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 2s cubic-bezier(.36,.07,.19,.97) infinite;}
+    @keyframes entry-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.16)}16%{transform:scale(1)}23%{transform:scale(1.09)}33%{transform:scale(1)}}
+    @media(prefers-reduced-motion:reduce){#entry-screen .entry-card .entry-heart{animation:none}}
   </style>
 </head>
 <body class="locked">
