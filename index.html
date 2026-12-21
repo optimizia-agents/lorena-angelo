@@ -306,18 +306,18 @@
     }
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch,#inicio .heart-seal:before,#entry-screen .entry-heart{animation:none}}
     /* Ramas finas en las esquinas, con movimiento lento alrededor del tallo. */
-    #inicio .hero-branch{width:clamp(260px,24vw,360px);color:rgba(251,247,237,.78);filter:none}
-    #inicio .hero-branch svg{stroke-width:.95}
-    #inicio .hero-branch svg .stem{stroke-width:1.25}
-    #inicio .hero-branch svg .leaf{fill:rgba(248,245,233,.055);stroke-width:1.05}
-    #inicio .hero-branch svg .vein{stroke:rgba(251,247,237,.82);stroke-width:.62}
-    #inicio .hero-branch svg .twig{fill:none;stroke:currentColor;stroke-width:.85;stroke-linecap:round}
-    #inicio .hero-branch svg .bud{fill:rgba(248,245,233,.08);stroke-width:.85}
-    #inicio .hero-branch-left{z-index:3;top:1%;left:1%;transform-origin:5% 98%;animation:branch-sway-left 6.2s ease-in-out infinite alternate}
-    #inicio .hero-branch-right{z-index:3;right:auto;left:calc(100% - clamp(260px,24vw,360px));bottom:0;animation:branch-float-right 6.7s ease-in-out -1.4s infinite alternate}
-    @keyframes branch-sway-left{0%,100%{transform:rotate(-1.5deg) translate3d(0,0,0)}50%{transform:rotate(2.7deg) translate3d(6px,1px,0)}}
-    @keyframes branch-float-right{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,5px,0)}}
-    @media(max-width:700px){#inicio .hero-branch{width:clamp(188px,50vw,250px)}#inicio .hero-branch-left{top:1%;left:1%;transform-origin:5% 98%}#inicio .hero-branch-right{right:auto;left:calc(100% - clamp(188px,50vw,250px));bottom:0}}
+    #inicio .hero-branch{width:clamp(230px,25vw,350px);color:rgba(250,246,236,.68);filter:drop-shadow(0 1px 2px rgba(58,48,38,.08))}
+    #inicio .hero-branch svg{overflow:visible;stroke:currentColor;stroke-width:.82;stroke-linecap:round;stroke-linejoin:round}
+    #inicio .hero-branch .stem{fill:none;stroke-width:1.1;opacity:.9}
+    #inicio .hero-branch .twig{fill:none;stroke-width:.72;opacity:.82}
+    #inicio .hero-branch .leaf{fill:rgba(250,246,236,.025);stroke-width:.78;opacity:.9}
+    #inicio .hero-branch .vein{fill:none;stroke-width:.48;opacity:.67}
+    #inicio .hero-branch .bud{fill:rgba(250,246,236,.5);stroke:none}
+    #inicio .hero-branch-left{z-index:3;top:0;left:0;transform-origin:8% 96%;animation:branch-sway-left 8.5s ease-in-out infinite alternate}
+    #inicio .hero-branch-right{z-index:3;right:0;bottom:0;transform-origin:92% 8%;animation:branch-sway-right 9.2s ease-in-out -1.4s infinite alternate}
+    @keyframes branch-sway-left{0%,100%{transform:rotate(-1deg) translate3d(0,0,0)}50%{transform:rotate(1.7deg) translate3d(3px,1px,0)}}
+    @keyframes branch-sway-right{0%,100%{transform:rotate(1deg) translate3d(0,0,0)}50%{transform:rotate(-1.6deg) translate3d(-3px,1px,0)}}
+    @media(max-width:700px){#inicio .hero-branch{width:clamp(174px,46vw,230px)}#inicio .hero-branch-left{top:0;left:0;transform-origin:7% 96%}#inicio .hero-branch-right{right:0;bottom:0;transform-origin:93% 8%}}
     #galeria,.party,.share{background-size:820px 650px}
     #galeria .section-heading:after{content:"";width:34px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24' fill='none' stroke='%23a3916a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h6l2-3h10l2 3h6v14H3z'/%3E%3Ccircle cx='16' cy='14' r='4'/%3E%3C/svg%3E") center/contain no-repeat;font-size:0}
     #galeria .gallery-photo{padding:10px 10px 48px}
@@ -327,36 +327,36 @@
 <body class="locked">
   <div class="page-shell">
     <main>
-      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-portada.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 390 435"><g>
-<path class="stem" d="M8 430C62 382 83 329 109 271S174 157 224 104 302 31 381 5"/>
-<path class="leaf" d="M69 362C45 357 23 341 7 319 35 322 56 338 69 362Z"/><path class="vein" d="M69 362Q38 333 7 319m30 23 2-13m17 24-2-12"/>
-<path class="leaf" d="M70 359C86 340 96 317 103 292 106 321 93 346 70 359Z"/><path class="vein" d="M70 359Q92 330 103 292m-20 29 13 3m-6-15 13-2"/>
-<path class="leaf" d="M102 302C75 294 58 276 55 250 81 258 98 276 105 297Z"/><path class="vein" d="M105 300Q78 273 55 250m25 21 2-13m16 27-2-13"/>
-<path class="leaf" d="M108 279C126 259 134 236 132 211 148 237 141 263 108 279Z"/><path class="vein" d="M108 279Q132 248 132 211m-11 30 13 1m-15-13 13-5"/>
-<path class="leaf" d="M132 246C106 236 94 217 98 191 119 204 132 221 135 241Z"/><path class="vein" d="M135 243Q112 214 98 191m18 20 4-13m10 27-4-12"/>
-<path class="leaf" d="M139 226C161 207 167 184 159 160 180 181 174 207 139 226Z"/><path class="vein" d="M139 226Q165 197 159 160m-7 32 13-2m-11-12 12-7"/>
-<path class="leaf" d="M166 174C143 160 135 138 144 114 163 131 173 151 169 170Z"/><path class="vein" d="M169 171Q151 140 144 114m11 20 7-12m5 26-8-11"/>
-<path class="leaf" d="M174 157C197 142 206 120 201 95 220 119 211 145 174 157Z"/><path class="vein" d="M174 157Q204 132 201 95m-7 31 13 1m-13-14 12-6"/>
-<path class="leaf" d="M214 116C191 100 186 78 198 55 216 72 224 92 218 112Z"/><path class="vein" d="M218 113Q202 83 198 55m10 21 8-11m3 25-9-11"/>
-<path class="leaf" d="M225 103C245 84 250 62 239 39 259 59 254 85 225 103Z"/><path class="vein" d="M225 103Q250 74 239 39m-1 29 13 4m-7-15 11-5"/>
-<path class="leaf" d="M280 62C260 45 260 24 275 5 291 23 294 42 285 60Z"/><path class="vein" d="M285 60Q277 32 275 5m8 18 9-9m-6 25-10-9"/>
-<path class="leaf" d="M290 55C311 38 335 38 356 54 337 69 316 73 294 62Z"/><path class="vein" d="M290 55Q322 50 356 54m-29 1-7-11m-7 17-14-2"/>
-<path class="bud" d="M191 141c-8-8-7-17 0-24 9 7 11 15 4 24Zm4-1c3-11 9-17 17-18-1 10-7 17-17 18Z"/>
-</g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 390 435"><g>
-<path class="stem" d="M8 430C62 382 83 329 109 271S174 157 224 104 302 31 381 5"/>
-<path class="leaf" d="M69 362C45 357 23 341 7 319 35 322 56 338 69 362Z"/><path class="vein" d="M69 362Q38 333 7 319m30 23 2-13m17 24-2-12"/>
-<path class="leaf" d="M70 359C86 340 96 317 103 292 106 321 93 346 70 359Z"/><path class="vein" d="M70 359Q92 330 103 292m-20 29 13 3m-6-15 13-2"/>
-<path class="leaf" d="M102 302C75 294 58 276 55 250 81 258 98 276 105 297Z"/><path class="vein" d="M105 300Q78 273 55 250m25 21 2-13m16 27-2-13"/>
-<path class="leaf" d="M108 279C126 259 134 236 132 211 148 237 141 263 108 279Z"/><path class="vein" d="M108 279Q132 248 132 211m-11 30 13 1m-15-13 13-5"/>
-<path class="leaf" d="M132 246C106 236 94 217 98 191 119 204 132 221 135 241Z"/><path class="vein" d="M135 243Q112 214 98 191m18 20 4-13m10 27-4-12"/>
-<path class="leaf" d="M139 226C161 207 167 184 159 160 180 181 174 207 139 226Z"/><path class="vein" d="M139 226Q165 197 159 160m-7 32 13-2m-11-12 12-7"/>
-<path class="leaf" d="M166 174C143 160 135 138 144 114 163 131 173 151 169 170Z"/><path class="vein" d="M169 171Q151 140 144 114m11 20 7-12m5 26-8-11"/>
-<path class="leaf" d="M174 157C197 142 206 120 201 95 220 119 211 145 174 157Z"/><path class="vein" d="M174 157Q204 132 201 95m-7 31 13 1m-13-14 12-6"/>
-<path class="leaf" d="M214 116C191 100 186 78 198 55 216 72 224 92 218 112Z"/><path class="vein" d="M218 113Q202 83 198 55m10 21 8-11m3 25-9-11"/>
-<path class="leaf" d="M225 103C245 84 250 62 239 39 259 59 254 85 225 103Z"/><path class="vein" d="M225 103Q250 74 239 39m-1 29 13 4m-7-15 11-5"/>
-<path class="leaf" d="M280 62C260 45 260 24 275 5 291 23 294 42 285 60Z"/><path class="vein" d="M285 60Q277 32 275 5m8 18 9-9m-6 25-10-9"/>
-<path class="leaf" d="M290 55C311 38 335 38 356 54 337 69 316 73 294 62Z"/><path class="vein" d="M290 55Q322 50 356 54m-29 1-7-11m-7 17-14-2"/>
-<path class="bud" d="M191 141c-8-8-7-17 0-24 9 7 11 15 4 24Zm4-1c3-11 9-17 17-18-1 10-7 17-17 18Z"/>
+      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-portada.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 360 420" role="presentation"><g class="sprig">
+<path class="stem" d="M8 414C43 357 72 305 105 249c31-53 72-101 121-145C264 69 307 37 350 10"/>
+<path class="twig" d="M77 298C57 274 42 252 34 226M107 247c-1-28 4-52 15-76m46 4c-9-24-11-46-8-69m68-2c2-24 10-46 25-66m23 17c23-1 44-7 64-19"/>
+<path class="leaf" d="M34 226C17 214 8 198 7 177c19 8 29 22 32 41-1-18-8-31-20-41"/>
+<path class="leaf" d="M54 270C37 267 23 257 14 241c19 0 32 8 42 23-7-15-17-24-31-28"/>
+<path class="leaf" d="M80 290C82 268 93 251 111 240c-1 21-10 37-28 49 16-8 26-19 31-33"/>
+<path class="leaf" d="M105 249C88 233 82 214 87 193c15 12 23 28 21 47 4-17 1-31-8-43"/>
+<path class="leaf" d="M122 171C107 155 103 136 109 116c14 13 19 29 16 47 5-15 4-28-4-41"/>
+<path class="leaf" d="M149 127C153 107 165 93 184 84c-3 19-13 33-31 42 15-5 25-15 31-27"/>
+<path class="leaf" d="M162 108C146 94 139 77 142 57c15 11 23 26 22 44 3-16 0-29-10-40"/>
+<path class="leaf" d="M226 104C215 85 215 67 224 48c11 15 14 31 8 48 8-14 10-27 4-41"/>
+<path class="leaf" d="M249 84C251 65 261 50 278 40c-1 18-9 32-25 43 14-6 23-15 27-27"/>
+<path class="leaf" d="M285 54C301 41 319 37 339 42c-13 14-29 20-47 16 15 6 29 6 42 0"/>
+<path class="vein" d="M34 226Q22 198 7 177M54 270Q36 250 14 241M80 290Q99 267 111 240M105 249Q93 220 87 193M122 171Q111 143 109 116M153 127Q165 103 184 84M162 108Q148 80 142 57M226 104Q222 74 224 48M249 84Q263 59 278 40M285 54Q315 43 339 42"/>
+<circle class="bud" cx="199" cy="79" r="3"/><circle class="bud" cx="205" cy="72" r="2"/><circle class="bud" cx="193" cy="70" r="2.4"/>
+</g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 360 420" role="presentation"><g class="sprig" transform="translate(360 0) scale(-1 1)">
+<path class="stem" d="M8 414C43 357 72 305 105 249c31-53 72-101 121-145C264 69 307 37 350 10"/>
+<path class="twig" d="M77 298C57 274 42 252 34 226M107 247c-1-28 4-52 15-76m46 4c-9-24-11-46-8-69m68-2c2-24 10-46 25-66m23 17c23-1 44-7 64-19"/>
+<path class="leaf" d="M34 226C17 214 8 198 7 177c19 8 29 22 32 41-1-18-8-31-20-41"/>
+<path class="leaf" d="M54 270C37 267 23 257 14 241c19 0 32 8 42 23-7-15-17-24-31-28"/>
+<path class="leaf" d="M80 290C82 268 93 251 111 240c-1 21-10 37-28 49 16-8 26-19 31-33"/>
+<path class="leaf" d="M105 249C88 233 82 214 87 193c15 12 23 28 21 47 4-17 1-31-8-43"/>
+<path class="leaf" d="M122 171C107 155 103 136 109 116c14 13 19 29 16 47 5-15 4-28-4-41"/>
+<path class="leaf" d="M149 127C153 107 165 93 184 84c-3 19-13 33-31 42 15-5 25-15 31-27"/>
+<path class="leaf" d="M162 108C146 94 139 77 142 57c15 11 23 26 22 44 3-16 0-29-10-40"/>
+<path class="leaf" d="M226 104C215 85 215 67 224 48c11 15 14 31 8 48 8-14 10-27 4-41"/>
+<path class="leaf" d="M249 84C251 65 261 50 278 40c-1 18-9 32-25 43 14-6 23-15 27-27"/>
+<path class="leaf" d="M285 54C301 41 319 37 339 42c-13 14-29 20-47 16 15 6 29 6 42 0"/>
+<path class="vein" d="M34 226Q22 198 7 177M54 270Q36 250 14 241M80 290Q99 267 111 240M105 249Q93 220 87 193M122 171Q111 143 109 116M153 127Q165 103 184 84M162 108Q148 80 142 57M226 104Q222 74 224 48M249 84Q263 59 278 40M285 54Q315 43 339 42"/>
+<circle class="bud" cx="199" cy="79" r="3"/><circle class="bud" cx="205" cy="72" r="2"/><circle class="bud" cx="193" cy="70" r="2.4"/>
 </g></svg></div><div class="hero-content"><span class="hero-date">13.03.2027</span><h1 id="hero-title"><span class="name">Lorena</span><span class="heart-seal" aria-label="y"><span>&amp;</span></span><span class="name">Angelo</span></h1><p class="hero-quote">Nos hace mucha ilusión celebrar este día con las personas que queremos.</p><p class="hero-scroll">Desliza para descubrir<span aria-hidden="true">⌄</span></p></div></section>
       <section class="section" id="detalles" aria-labelledby="details-title"><div class="section-inner"><div class="countdown-medallion"><h2 class="section-title" id="details-title">Faltan</h2><div class="countdown" aria-label="Cuenta atrás para la boda"><div class="count"><strong data-unit="days">—</strong><span>Días</span></div><div class="count"><strong data-unit="hours">—</strong><span>Horas</span></div><div class="count"><strong data-unit="minutes">—</strong><span>Minutos</span></div><div class="count"><strong data-unit="seconds">—</strong><span>Segundos</span></div></div><span class="countdown-heart" aria-hidden="true">♥</span></div><div class="guest-invite"><span class="guest-number">♡</span><h3>INVITADOS</h3><p>Aquí aparecerán los nombres de cada invitado cuando preparemos las invitaciones personalizadas.</p><p class="guest-welcome">Nos hace mucha ilusión compartir este momento contigo. ¡Te esperamos!</p></div></div></section>
       <section class="section events" id="eventos" aria-labelledby="events-title"><div class="section-inner"><div class="section-heading"><span class="kicker">El gran día</span><h2 class="section-title" id="events-title">Nos encontraremos aquí</h2><p class="copy">Estamos preparando cada detalle para compartirlo contigo.</p></div><div class="event-divider" aria-hidden="true"><span class="event-seal"><svg viewBox="0 0 48 48"><circle cx="18" cy="26" r="11"/><circle cx="30" cy="26" r="11"/><path d="M22 8c0-4 5-4 5 0s-5 4-5 0z"/></svg></span><span class="event-seal"><svg viewBox="0 0 48 48"><path d="M9 35l17-17M12 37l4-1-3-3-1 4zM25 14l3-7 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM34 34l2-4 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></svg></span></div><div class="event-grid"><article class="event-card"><span class="ornament" aria-hidden="true">♡</span><h3>Ceremonia</h3><h4>Día</h4><p>13 de marzo de 2027</p><p class="pending">Hora por confirmar</p><h4>Lugar</h4><p class="pending">Lugar por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article><article class="event-card"><span class="ornament" aria-hidden="true">♡</span><h3>Celebración</h3><h4>Día</h4><p>13 de marzo de 2027</p><h4>Lugar</h4><p class="pending">Lugar y horario por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article></div></div></section>
