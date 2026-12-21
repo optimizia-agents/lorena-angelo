@@ -357,6 +357,12 @@
     }
     @keyframes branch-mobile-sway-left{from{transform:rotate(-2.2deg) translate3d(-2px,0,0)}to{transform:rotate(2.6deg) translate3d(6px,3px,0)}}
     @keyframes branch-mobile-sway-right{from{transform:rotate(2.2deg) translate3d(2px,0,0)}to{transform:rotate(-2.6deg) translate3d(-6px,3px,0)}}
+    @media(max-width:700px){
+      #inicio .heart-seal{animation:none!important;transform:none!important;}
+      #inicio .heart-seal span{display:inline-block;animation:none!important;transform:none!important;}
+      #inicio .heart-seal:before{transform-origin:50% 58%;animation:mobile-heartbeat 2.2s ease-in-out infinite!important;}
+    }
+    @keyframes mobile-heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.09)}28%{transform:scale(1)}40%{transform:scale(1.05)}54%{transform:scale(1)} }
   </style>
 </head>
 <body class="locked">
