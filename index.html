@@ -575,6 +575,15 @@
     @keyframes leaf-unfurl{from{opacity:0;transform:scale(.82)}to{opacity:.9;transform:scale(1)}}
     @keyframes vein-reveal{from{opacity:0}to{opacity:.76}}
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation:none!important;opacity:.9;transform:none}}
+    /* En móvil el vídeo de la pedida va primero; las fotos quedan debajo y a la vista. */
+    @media(max-width:700px){
+      #galeria .gallery-controls{display:none;}
+      #galeria .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.8rem;overflow:visible;padding:1rem 0 1.6rem;margin:1rem 0 0;scroll-snap-type:none;scroll-padding-inline:0;}
+      #galeria .gallery-video{grid-column:1/-1;width:100%;height:clamp(330px,90vw,390px);}
+      #galeria .gallery-photo{width:100%;height:clamp(170px,48vw,220px);padding:7px 7px 0;}
+      #galeria .gallery-photo:nth-of-type(2){grid-column:1/-1;height:clamp(240px,72vw,310px);}
+      #galeria .gallery-photo:nth-of-type(5){grid-column:auto;height:clamp(170px,48vw,220px);}
+    }
   </style>
 </head>
 <body class="locked">
