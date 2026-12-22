@@ -465,8 +465,9 @@
       #inicio .hero-branch-left,#inicio .hero-branch-right{will-change:auto;}
     }
     @media(max-height:700px) and (max-width:700px){
-      #inicio .hero-branch{width:clamp(128px,33vw,140px);}
-      #inicio .hero-branch-right{bottom:82px;}
+      #inicio .hero-branch{width:clamp(220px,61vw,250px);}
+      #inicio .hero-branch-left{top:-3px;left:-26px;}
+      #inicio .hero-branch-right{right:-28px;bottom:clamp(92px,15vh,115px);}
     }
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch-left,#inicio .hero-branch-right{animation:none!important;}}
     /* En móvil se evita repintar una segunda foto desenfocada y se deja el scroll al gesto nativo. */
