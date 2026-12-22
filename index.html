@@ -470,6 +470,13 @@
       #inicio .hero-branch-right{right:-28px;bottom:clamp(92px,15vh,115px);}
     }
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch-left,#inicio .hero-branch-right{animation:none!important;}}
+    /* Mantener la escala botánica y el cierre fotográfico en móvil y escritorio. */
+    #galeria,.party{background-size:520px 410px;}
+    .share{isolation:isolate;display:flex;min-height:500px;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:5rem 1.4rem 6rem;background-image:linear-gradient(180deg,rgba(24,22,20,.62),rgba(24,22,20,.78)),url("assets/images/lorena-angelo-atardecer.jpeg");background-position:center,center 48%;background-size:cover,cover;background-repeat:no-repeat;color:#fff;}
+    .share>*{position:relative;z-index:1;}
+    .share .kicker{color:#e2d0aa;}
+    .share p,.share .hashtag{color:rgba(255,255,255,.9);}
+    .share .qr-placeholder{border-color:rgba(255,255,255,.78);color:#fff;background:rgba(252,246,241,.12);box-shadow:0 4px 16px #0003;}
     /* En móvil se evita repintar una segunda foto desenfocada y se deja el scroll al gesto nativo. */
     @media(max-width:700px){
       html{scroll-behavior:auto;}
@@ -478,10 +485,7 @@
       #inicio .hero-backdrop{display:none!important;filter:none!important;opacity:0!important;}
       .reveal{transition-duration:.45s;transition-delay:0ms;transform:translateY(12px);}
       #galeria,.party{background-size:430px 340px;}
-      .share{min-height:440px;padding:4.5rem 1.4rem 6rem;background-image:linear-gradient(180deg,rgba(24,22,20,.62),rgba(24,22,20,.78)),url("assets/images/lorena-angelo-atardecer.jpeg");background-position:center,center 48%;background-size:cover,cover;background-repeat:no-repeat;color:#fff;}
-      .share .kicker{color:#e2d0aa;}
-      .share p,.share .hashtag{color:rgba(255,255,255,.9);}
-      .share .qr-placeholder{border-color:rgba(255,255,255,.78);color:#fff;background:rgba(252,246,241,.12);box-shadow:0 4px 16px #0003;}
+      .share{min-height:440px;padding:4.5rem 1.4rem 6rem;}
     }
   </style>
 </head>
