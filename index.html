@@ -550,40 +550,36 @@
     @media(max-width:700px){
       #inicio .hero-branch-left{animation-duration:10s!important;}
       #inicio .hero-branch-right{animation-duration:10.8s!important;}
-      #inicio .hero-branch .stem{stroke-dasharray:1;stroke-dashoffset:1;animation:stem-grow 1.05s cubic-bezier(.22,.65,.25,1) both;}
       #inicio .hero-branch .leaf,#inicio .hero-branch .vein{transform-box:fill-box;transform-origin:center;}
-      #inicio .hero-branch .leaf:nth-of-type(2),#inicio .hero-branch .leaf:nth-of-type(4),#inicio .hero-branch .leaf:nth-of-type(6){transform-origin:100% 50%;}
-      #inicio .hero-branch .leaf:nth-of-type(8),#inicio .hero-branch .leaf:nth-of-type(10){transform-origin:0% 50%;}
-      #inicio .hero-branch .leaf{animation:leaf-unfurl 1s cubic-bezier(.2,.7,.2,1) both;}
-      #inicio .hero-branch .vein{animation:vein-reveal .75s ease-out both;}
-      #inicio .hero-branch .leaf:nth-of-type(2){animation-delay:.12s;}
-      #inicio .hero-branch .vein:nth-of-type(3){animation-delay:.28s;}
-      #inicio .hero-branch .leaf:nth-of-type(4){animation-delay:.34s;}
-      #inicio .hero-branch .vein:nth-of-type(5){animation-delay:.5s;}
-      #inicio .hero-branch .leaf:nth-of-type(6){animation-delay:.56s;}
-      #inicio .hero-branch .vein:nth-of-type(7){animation-delay:.72s;}
-      #inicio .hero-branch .leaf:nth-of-type(8){animation-delay:.78s;}
-      #inicio .hero-branch .vein:nth-of-type(9){animation-delay:.94s;}
-      #inicio .hero-branch .leaf:nth-of-type(10){animation-delay:1s;}
-      #inicio .hero-branch .vein:nth-of-type(11){animation-delay:1.16s;}
+      #inicio .hero-branch .leaf{animation:leaf-unfurl .75s cubic-bezier(.2,.7,.2,1) both;}
+      #inicio .hero-branch .vein{animation:vein-reveal .55s ease-out both;}
+      #inicio .hero-branch .leaf:nth-of-type(2){animation-delay:.08s;}
+      #inicio .hero-branch .vein:nth-of-type(3){animation-delay:.18s;}
+      #inicio .hero-branch .leaf:nth-of-type(4){animation-delay:.2s;}
+      #inicio .hero-branch .vein:nth-of-type(5){animation-delay:.3s;}
+      #inicio .hero-branch .leaf:nth-of-type(6){animation-delay:.32s;}
+      #inicio .hero-branch .vein:nth-of-type(7){animation-delay:.42s;}
+      #inicio .hero-branch .leaf:nth-of-type(8){animation-delay:.44s;}
+      #inicio .hero-branch .vein:nth-of-type(9){animation-delay:.54s;}
+      #inicio .hero-branch .leaf:nth-of-type(10){animation-delay:.56s;}
+      #inicio .hero-branch .vein:nth-of-type(11){animation-delay:.66s;}
       #inicio .heart-seal:before{animation-duration:1.9s!important;}
       #eventos .event-card .event-seal{margin-bottom:1.25rem;}
     }
-    @keyframes stem-grow{to{stroke-dashoffset:0}}
-    @keyframes leaf-unfurl{from{opacity:0;transform:scale(.94)}to{opacity:.9;transform:scale(1)}}
+    @keyframes leaf-unfurl{from{opacity:0;transform:scale(.82)}to{opacity:.9;transform:scale(1)}}
     @keyframes vein-reveal{from{opacity:0}to{opacity:.76}}
-    @media(prefers-reduced-motion:reduce){#inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation:none!important;stroke-dashoffset:0;opacity:.9;transform:none}}
+    @media(prefers-reduced-motion:reduce){#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation:none!important;opacity:.9;transform:none}}
   </style>
 </head>
 <body class="locked">
   <div class="page-shell">
     <main>
-      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-atardecer.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 280 340" role="presentation"><g class="sprig"><path class="stem" pathLength="1" d="M258 -8C225 39 201 88 174 139C147 190 104 258 30 344"/>
+      <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-atardecer.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 280 340" role="presentation"><g class="sprig"><path class="stem" d="M258 -8C225 39 201 88 174 139C147 190 104 258 30 344"/>
 <path class="leaf" d="M225 47C182 27 119 15 48 30C83 65 153 79 225 47Z"/><path class="vein" d="M48 30C112 40 171 53 225 47"/>
 <path class="leaf" d="M190 105C148 82 88 83 28 111C75 139 133 139 190 105Z"/><path class="vein" d="M28 111C87 111 139 121 190 105"/>
 <path class="leaf" d="M157 168C117 140 64 154 12 193C62 216 115 207 157 168Z"/><path class="vein" d="M12 193C67 188 113 184 157 168"/>
 <path class="leaf" d="M132 202C153 243 190 280 236 300C246 245 207 207 132 202Z"/><path class="vein" d="M132 202C176 236 212 269 236 300"/>
-<path class="leaf" d="M91 263C106 292 133 321 166 337C175 297 146 271 91 263Z"/><path class="vein" d="M91 263C126 290 150 313 166 337"/></g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 280 340" role="presentation"><g class="sprig" transform="translate(0 340) scale(1 -1)"><path class="stem" pathLength="1" d="M258 -8C225 39 201 88 174 139C147 190 104 258 30 344"/>
+<path class="leaf" d="M91 263C106 292 133 321 166 337C175 297 146 271 91 263Z"/><path class="vein" d="M91 263C126 290 150 313 166 337"/></g></svg></div><div class="hero-branch hero-branch-right" aria-hidden="true"><svg viewBox="0 0 280 340" role="presentation"><g class="sprig" transform="translate(0 340) scale(1 -1)"><path class="stem" d="M258 -8C225 39 201 88 174 139C147 190 104 258 30 344"/>
 <path class="leaf" d="M225 47C182 27 119 15 48 30C83 65 153 79 225 47Z"/><path class="vein" d="M48 30C112 40 171 53 225 47"/>
 <path class="leaf" d="M190 105C148 82 88 83 28 111C75 139 133 139 190 105Z"/><path class="vein" d="M28 111C87 111 139 121 190 105"/>
 <path class="leaf" d="M157 168C117 140 64 154 12 193C62 216 115 207 157 168Z"/><path class="vein" d="M12 193C67 188 113 184 157 168"/>
