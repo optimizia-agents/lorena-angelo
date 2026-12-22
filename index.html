@@ -464,6 +464,14 @@
       #inicio .hero-branch-right{right:-45px;bottom:clamp(92px,15vh,122px);transform-origin:96% 95%;animation:branch-mobile-sway-right 16s ease-in-out -2s infinite alternate;}
       #inicio .hero-branch-left,#inicio .hero-branch-right{will-change:transform;}
     }
+    @media(max-width:700px){
+      #inicio .hero-branch{transform:none;}
+      #inicio .hero-branch-left{animation:branch-mobile-sway-left 15s ease-in-out infinite alternate!important;}
+      #inicio .hero-branch-right{animation:branch-mobile-sway-right 16s ease-in-out -2s infinite alternate!important;}
+      .party-card h3{font:400 1.3rem/1.15 var(--serif);color:var(--ink);}
+    }
+    @media(max-height:700px) and (max-width:700px){#inicio .hero-branch{width:clamp(220px,61vw,250px);}}
+    @media(prefers-reduced-motion:reduce){#inicio .hero-branch-left,#inicio .hero-branch-right{animation:none!important;}}
     @media(max-height:700px) and (max-width:700px){
       #inicio .hero-branch{width:clamp(220px,61vw,250px);}
       #inicio .hero-branch-left{top:-3px;left:-26px;}
