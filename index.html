@@ -380,6 +380,43 @@
     #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 2.4s cubic-bezier(.36,.07,.19,.97) infinite;}
     @keyframes entry-heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.11)}16%{transform:scale(1)}23%{transform:scale(1.06)}33%{transform:scale(1)}}
     @media(prefers-reduced-motion:reduce){#entry-screen .entry-card .entry-heart{animation:none}}
+    /* Portada móvil: foto a sangre y nombres colocados alrededor de las caras. */
+    @media(max-width:700px){
+      #inicio{height:100svh;height:100dvh;min-height:620px;padding:0;display:block;overflow:hidden}
+      #inicio .hero-photo{object-fit:cover;object-position:center 50%}
+      #inicio .hero-backdrop{display:none}
+      #inicio:before{background-image:linear-gradient(180deg,rgba(24,22,20,.25),rgba(25,23,21,.18) 42%,rgba(22,20,19,.48))}
+      #inicio .hero-content{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+      #inicio .hero-date{position:absolute;top:12%;left:50%;gap:.65rem;transform:translateX(-50%);white-space:nowrap;font-size:1.04rem}
+      #inicio h1{position:absolute;top:17%;left:0;display:block;width:100%;height:35%;margin:0;padding:0;transform:none;font-size:clamp(2.9rem,14vw,3.55rem);line-height:.92;letter-spacing:-.055em}
+      #inicio h1 .name{position:absolute;left:50%;transform:translateX(-50%)}
+      #inicio h1 .name:first-child{top:0}
+      #inicio h1 .name:last-child{bottom:0}
+      #inicio .heart-seal{position:absolute;top:50%;left:50%;width:4.7rem;height:4.7rem;margin:0;transform:translate(-50%,-50%)!important;font-size:2.2rem}
+      #inicio .heart-seal:before{width:4.6rem;height:4.6rem;font-size:4.6rem!important}
+      #inicio .hero-quote{position:absolute;top:63%;left:50%;width:calc(100% - 2.5rem);max-width:23rem;margin:0;transform:translateX(-50%);font-size:1rem;line-height:1.48;text-shadow:0 1px 5px #1c19168c}
+      #inicio .hero-scroll{position:absolute;top:79%;left:50%;width:100%;margin:0;transform:translateX(-50%);font-size:.55rem}
+      #inicio .hero-wave{display:block;height:clamp(105px,26vw,138px)}
+      #inicio .hero-branch{width:clamp(270px,78vw,315px);color:rgba(250,246,236,.56)}
+      #inicio .hero-branch svg{stroke-width:.9}
+      #inicio .hero-branch .stem{stroke-width:.9;opacity:.82}
+      #inicio .hero-branch .leaf{stroke-width:.9;opacity:.86}
+      #inicio .hero-branch .vein{stroke-width:.72;opacity:.74}
+      #inicio .hero-branch-left{top:-3%;left:-24px;transform-origin:96% 5%;animation:branch-mobile-sway-left 8s ease-in-out infinite alternate}
+      #inicio .hero-branch-right{right:-24px;bottom:7%;transform-origin:96% 95%;animation:branch-mobile-sway-right 8.6s ease-in-out -1.5s infinite alternate}
+      #inicio .hero-branch-left,#inicio .hero-branch-right{transition:none!important;will-change:transform}
+    }
+    @keyframes branch-mobile-sway-left{from{transform:rotate(-1.1deg) translate3d(-2px,var(--leaf-drop,0px),0)}to{transform:rotate(1.4deg) translate3d(3px,var(--leaf-drop,0px),0)}}
+    @keyframes branch-mobile-sway-right{from{transform:rotate(1deg) translate3d(2px,var(--leaf-drop,0px),0)}to{transform:rotate(-1.4deg) translate3d(-3px,var(--leaf-drop,0px),0)}}
+    @media(max-height:700px) and (max-width:700px){
+      #inicio{min-height:560px}
+      #inicio .hero-date{top:10%}
+      #inicio h1{top:16%;height:36%}
+      #inicio .hero-quote{top:64%;font-size:.94rem}
+      #inicio .hero-scroll{top:81%}
+      #inicio .hero-branch{width:clamp(235px,64vw,280px)}
+    }
+    @media(prefers-reduced-motion:reduce){#inicio .hero-branch-left,#inicio .hero-branch-right{animation:none}}
   </style>
 </head>
 <body class="locked">
