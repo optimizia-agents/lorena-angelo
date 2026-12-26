@@ -1078,6 +1078,7 @@
       document.querySelector('.page-shell').inert = false;
       document.body.classList.remove('locked');
       document.body.classList.add('invitation-open');
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       musicToggle.hidden = false;
       if (!mobileLayout.matches) {
         document.getElementById('hero-title').focus({ preventScroll: true });
