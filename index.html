@@ -578,7 +578,8 @@
     @media(max-width:700px){
       #galeria .gallery-controls{display:none;}
       #galeria .gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.8rem;overflow:visible;padding:1rem 0 1.6rem;margin:1rem 0 0;scroll-snap-type:none;scroll-padding-inline:0;}
-      #galeria .gallery-video{grid-column:1/-1;width:100%;height:clamp(280px,86vw,410px);}
+      #galeria .gallery-video{grid-column:1/-1;width:min(100%,16rem,38svh);height:auto;margin-inline:auto;}
+      #galeria .gallery-video video{flex:none;aspect-ratio:9/16;height:auto;}
       #galeria .gallery-photo:nth-of-type(n){grid-column:auto;width:100%;height:auto;aspect-ratio:4/5;padding:6px 6px 16px;}
     }
     /* En móvil, ramas asimétricas y delicadas, con caída suave al avanzar. */
@@ -629,7 +630,7 @@
         display:grid;
         grid-template-rows:auto auto 1fr auto auto;
         justify-items:center;
-        padding:clamp(4.5rem,15svh,9rem) 1.25rem clamp(5.5rem,21svh,12rem);
+        padding:clamp(4.5rem,15svh,9rem) 1.25rem clamp(5.5rem,24svh,13rem);
       }
       #inicio .hero-date{grid-row:1;position:static;transform:none;font-size:1.06rem;}
       #inicio h1{
@@ -649,7 +650,7 @@
       #inicio .heart-seal:before{width:2.45rem!important;height:2.45rem!important;margin:-1.225rem 0 0 -1.225rem!important;border-radius:38% 38% 48% 48%!important;clip-path:none;background:#947953!important;}
       #inicio .heart-seal span{font-size:1.55rem!important;}
       #inicio .hero-quote{grid-row:4;position:static;width:100%;max-width:22rem;margin:0;transform:none;font-size:clamp(1rem,4.5vw,1.15rem);line-height:1.5;text-wrap:pretty;}
-      #inicio .hero-scroll{grid-row:5;position:static;width:auto;margin:.45rem 0 0;padding:0 .6rem;transform:none;color:#fff;font-size:.72rem;}
+      #inicio .hero-scroll{grid-row:5;position:static;width:auto;margin:clamp(1.75rem,7svh,3.8rem) 0 0;padding:0 .6rem;transform:none;color:#fff;font-size:.72rem;}
       #inicio .hero-branch{color:rgba(251,247,237,.68)!important;}
       #inicio .hero-branch-left{width:clamp(118px,38vw,148px)!important;top:-2px!important;left:0!important;}
       #inicio .hero-branch-right{width:clamp(105px,34vw,137px)!important;right:-16px!important;bottom:clamp(105px,20svh,190px)!important;}
@@ -659,18 +660,21 @@
       #inicio .hero-branch .vein{stroke-width:1.18!important;}
       #inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation-duration:1.3s!important;}
       .music-toggle{top:auto;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));}
+      #detalles{scroll-margin-top:clamp(2rem,7svh,4rem);}
       #detalles .countdown-medallion .countdown{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;}
       #detalles .countdown-medallion .count span{color:#655541;font-size:clamp(.65rem,2.7vw,.78rem);letter-spacing:0;}
       #eventos .event-card h3{padding:.35rem 1.65rem;clip-path:none;border-radius:999px;background:#536054;font-size:clamp(1.7rem,8vw,2rem);}
       #eventos .event-card h4{font-size:1.65rem;}
       #confirmacion .rsvp-card{max-width:30rem;padding:2.3rem 1rem 2.8rem;}
       #confirmacion .rsvp-card h2{max-width:16ch;margin-inline:auto;line-height:1.1;text-wrap:balance;}
+      .reveal{opacity:1;}
       .share.is-visible{animation:none;}
       .share{background:#504a40!important;background-image:linear-gradient(180deg,#322c24a8,#302e28df),url("assets/images/lorena-angelo-portada.jpeg")!important;background-position:center,center 45%;background-size:cover;}
       .share .kicker{display:none;}
     }
     @media(max-width:700px) and (max-height:620px){
       #inicio .hero-content{padding-top:3.5rem;padding-bottom:5.5rem;}
+      #inicio .hero-scroll{margin-top:1.5rem;}
       #inicio .hero-branch-right{bottom:5rem!important;}
     }
   </style>
