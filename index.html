@@ -842,6 +842,24 @@
     #eventos .event-card .event-seal{border:1px solid #e4d8c6;box-shadow:0 6px 16px #443a2924;}
     #eventos .event-seal::after{content:none;}
     #eventos .event-card .event-seal .countdown-rings{position:absolute;inset:-11%;width:122%;height:122%;stroke:#ad9267;stroke-width:1.55;}
+    #inicio .hero-date{
+      justify-self:center;
+      gap:clamp(.45rem,2vw,.85rem);
+      padding:.35rem .85rem;
+      border:1px solid #fff4dc70;
+      border-radius:999px;
+      background:#241c1678;
+      color:#fff9ed;
+      font-size:clamp(1.45rem,2.5vw,1.8rem);
+      line-height:1.15;
+      letter-spacing:.11em;
+      text-shadow:0 1px 5px #211a15d9;
+      font-variant-numeric:lining-nums tabular-nums;
+    }
+    #inicio .hero-date::before,#inicio .hero-date::after{
+      width:clamp(.8rem,3vw,2rem);
+      background:#f6e8cd;
+    }
   </style>
 </head>
 <body class="locked">
