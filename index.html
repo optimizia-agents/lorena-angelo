@@ -860,6 +860,32 @@
       width:clamp(.8rem,3vw,2rem);
       background:#f6e8cd;
     }
+    @media(max-width:700px){
+      #inicio h1{
+        margin-top:.55rem;
+        padding:0;
+        font-size:clamp(2.85rem,14.4vw,4.2rem);
+      }
+      #inicio h1 .name:first-child{transform:translateY(calc(clamp(1.25rem,3.5vh,1.95rem) + 3px));}
+      #inicio h1 .heart-seal{
+        position:absolute;
+        top:39%!important;
+        left:50%;
+        margin:0;
+        transform:translate(-50%,-50%)!important;
+      }
+      #inicio h1 .heart-seal::before{
+        width:3.75rem!important;
+        height:3.75rem!important;
+        margin:-1.875rem 0 0 -1.875rem!important;
+      }
+      #inicio h1 .name:last-child{
+        position:absolute;
+        top:calc(49% - 3px)!important;
+        left:50%;
+        transform:translateX(-50%);
+      }
+    }
   </style>
 </head>
 <body class="locked">
