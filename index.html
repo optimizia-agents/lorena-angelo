@@ -613,6 +613,8 @@
     @keyframes branch-mobile-reference-right{from{transform:rotate(.4deg) translate3d(1px,var(--leaf-drop,0px),0)}to{transform:rotate(-.4deg) translate3d(-1px,var(--leaf-drop,0px),0)}}
     @keyframes branch-stroke-in{to{stroke-dashoffset:0}}
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
+    /* Igualar el alto visible de la portada móvil de la referencia Vintage. */
+    @media(max-width:700px){#inicio{height:118svh;height:118dvh;min-height:118svh!important;}}
   </style>
 </head>
 <body class="locked">
