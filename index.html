@@ -377,8 +377,13 @@
       #detalles:before{content:"";display:block;position:absolute;z-index:0;top:-104px;right:0;left:0;height:120px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath d='M0 12C135 30 205 108 365 119S650 42 810 58s263 102 390 80v62H0Z' fill='%23dfeae5'/%3E%3Cpath d='M0 128C170 147 233 184 390 185s300-62 455-65 225 42 355 47v33H0Z' fill='%23fcf6f1'/%3E%3Cpath d='M0 12C135 30 205 108 365 119S650 42 810 58s263 102 390 80M0 128C170 147 233 184 390 185s300-62 455-65 225 42 355 47' fill='none' stroke='%23c9b18a' stroke-width='2'/%3E%3C/svg%3E");background-size:100% 100%;background-repeat:no-repeat;pointer-events:none;}
       #detalles .section-inner{position:relative;z-index:1;}
     }
-    #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 4.8s cubic-bezier(.36,.07,.19,.97) infinite;}
-    @keyframes entry-heartbeat{0%,100%{transform:scale(1)}4%{transform:scale(1.11)}8%{transform:scale(1)}12%{transform:scale(1.06)}17%{transform:scale(1)}}
+    #entry-screen .entry-card .entry-heart{transform-origin:50% 62%;animation:entry-heartbeat 3.6s cubic-bezier(.36,.07,.19,.97) infinite;}
+    @keyframes entry-heartbeat{
+      0%,28%,100%{transform:scale(1);}
+      7%{transform:scale(1.24);}
+      14%{transform:scale(1.02);}
+      21%{transform:scale(1.16);}
+    }
     @media(prefers-reduced-motion:reduce){#entry-screen .entry-card .entry-heart{animation:none}}
     /* Portada móvil: foto a sangre y nombres colocados alrededor de las caras. */
     @media(max-width:700px){
