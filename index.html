@@ -200,7 +200,7 @@
     .entry-screen:before{content:"";position:absolute;z-index:-1;inset:-12px;background:url("assets/images/lorena-angelo-portada.jpeg") center/cover no-repeat;filter:blur(0) brightness(.82);transform:scale(1.03)}
     .entry-card{position:relative;text-shadow:0 2px 16px #211b1466}
     .entry-actions button{box-shadow:0 5px 18px #241d1233;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
-    .entry-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #241d1240}
+    @media(hover:hover) and (pointer:fine){.entry-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #241d1240}}
     #inicio .hero-branch{width:clamp(260px,31vw,470px);color:rgba(251,247,237,.94);filter:drop-shadow(0 2px 5px rgba(0,0,0,.2))}
     #inicio .hero-branch svg{stroke-width:1.05}
     #inicio .hero-branch svg .leaf{fill:rgba(248,245,233,.045);transition:fill .8s ease}
@@ -589,11 +589,10 @@
       #inicio .hero-branch .stem{stroke-width:.98!important;opacity:.86!important;}
       #inicio .hero-branch .leaf{stroke-width:.92!important;opacity:.88!important;}
       #inicio .hero-branch .vein{stroke-width:.72!important;opacity:.72!important;}
-      #inicio .hero-branch-left{top:0!important;left:0!important;transform-origin:92% 4%;animation:branch-mobile-reference-left 18s ease-in-out infinite alternate!important;}
+      #inicio .hero-branch-left{top:0!important;left:0!important;}
       #inicio .hero-branch-left svg{transform:scaleY(.82);transform-origin:top left;}
-      #inicio .hero-branch-right{right:10px!important;bottom:197px!important;transform-origin:98% 95%;animation:branch-mobile-reference-right 20s ease-in-out -3s infinite alternate!important;}
+      #inicio .hero-branch-right{right:10px!important;bottom:197px!important;}
       #inicio .hero-branch-right svg{transform:scale(.61,.85);transform-origin:bottom right;}
-      body.locked #inicio .hero-branch{animation-play-state:paused!important;}
       body.locked #inicio .hero-branch .stem,body.locked #inicio .hero-branch .leaf,body.locked #inicio .hero-branch .vein{animation-play-state:paused!important;}
       #inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{stroke-dasharray:100!important;stroke-dashoffset:100;animation:branch-stroke-in .72s cubic-bezier(.3,.65,.25,1) both!important;}
       #inicio .hero-branch .stem{animation-delay:0s!important;}
@@ -608,12 +607,28 @@
       #inicio .hero-branch .leaf:nth-of-type(10){animation-delay:.82s!important;}
       #inicio .hero-branch .vein:nth-of-type(11){animation-delay:.9s!important;}
     }
-    @keyframes branch-mobile-reference-left{from{transform:rotate(-.45deg) translate3d(-1px,var(--leaf-drop,0px),0)}to{transform:rotate(.45deg) translate3d(1px,var(--leaf-drop,0px),0)}}
-    @keyframes branch-mobile-reference-right{from{transform:rotate(.4deg) translate3d(1px,var(--leaf-drop,0px),0)}to{transform:rotate(-.4deg) translate3d(-1px,var(--leaf-drop,0px),0)}}
     @keyframes branch-stroke-in{to{stroke-dashoffset:0}}
     @media(prefers-reduced-motion:reduce){#inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}}
     #inicio .hero-scroll{display:inline-grid;justify-items:center;align-content:center;min-height:44px;text-decoration:none;}
     #inicio .hero-scroll:focus-visible{outline:2px solid currentColor;outline-offset:4px;}
+    #inicio .heart-seal:before{
+      border:0!important;
+      border-radius:0!important;
+      box-shadow:none!important;
+      clip-path:none;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%2398784f' stroke='%23f8ecda' stroke-width='1.4' d='M32 58C26 51 3 35 3 20C3 5 21 3 32 16C43 3 61 5 61 20C61 35 38 51 32 58Z'/%3E%3C/svg%3E") center/contain no-repeat!important;
+      transform-origin:50% 46%;
+      animation:cover-heartbeat 2.1s ease-in-out infinite!important;
+    }
+    #inicio .heart-seal span{top:-.1em;}
+    body.locked #inicio .heart-seal:before{animation-play-state:paused!important;}
+    @keyframes cover-heartbeat{
+      0%,32%,100%{transform:scale(1);}
+      8%{transform:scale(1.16);}
+      16%{transform:scale(1.02);}
+      24%{transform:scale(1.1);}
+    }
+    @media(prefers-reduced-motion:reduce){#inicio .heart-seal:before{animation:none!important;}}
     #galeria .gallery-photo a{display:block;width:100%;height:100%;cursor:zoom-in;}
     #galeria .gallery-photo a:focus-visible{outline:3px solid #536054;outline-offset:-3px;}
     .photo-dialog{width:min(calc(100% - 1.5rem),58rem);max-height:calc(100% - 1.5rem);padding:.75rem;border:0;border-radius:1rem;background:#fcf6f1;color:var(--ink);}
@@ -625,7 +640,12 @@
     #ceremonia,#celebracion{scroll-margin-top:1.5rem;}
 
     @media(max-width:700px){
-      #inicio{height:118svh;min-height:36rem!important;}
+      .page-shell{overflow:clip;}
+      #entry-screen{background-size:cover!important;}
+      #entry-screen:before{display:none;}
+      #entry-screen .entry-card{animation:none;}
+      #entry-screen button{min-height:44px;touch-action:manipulation;}
+      #inicio{height:110svh;min-height:36rem!important;}
       #inicio .hero-content{
         display:grid;
         grid-template-rows:auto auto 1fr auto auto;
@@ -647,18 +667,19 @@
       }
       #inicio h1 .name{position:static;transform:none;}
       #inicio .heart-seal{position:relative;top:auto!important;left:auto;width:2.55rem!important;height:2.55rem!important;transform:none!important;}
-      #inicio .heart-seal:before{width:2.45rem!important;height:2.45rem!important;margin:-1.225rem 0 0 -1.225rem!important;border-radius:38% 38% 48% 48%!important;clip-path:none;background:#947953!important;}
+      #inicio .heart-seal:before{width:2.95rem!important;height:2.95rem!important;margin:-1.475rem 0 0 -1.475rem!important;}
       #inicio .heart-seal span{font-size:1.55rem!important;}
       #inicio .hero-quote{grid-row:4;position:static;width:100%;max-width:22rem;margin:0;transform:none;font-size:clamp(1rem,4.5vw,1.15rem);line-height:1.5;text-wrap:pretty;}
       #inicio .hero-scroll{grid-row:5;position:static;width:auto;margin:clamp(1.75rem,7svh,3.8rem) 0 0;padding:0 .6rem;transform:none;color:#fff;font-size:.72rem;}
       #inicio .hero-branch{color:rgba(251,247,237,.68)!important;}
+      #inicio .hero-branch-left,#inicio .hero-branch-right{animation:none!important;transform:none;will-change:auto;}
       #inicio .hero-branch-left{width:clamp(118px,38vw,148px)!important;top:-2px!important;left:0!important;}
       #inicio .hero-branch-right{width:clamp(105px,34vw,137px)!important;right:-16px!important;bottom:clamp(105px,20svh,190px)!important;}
       #inicio .hero-branch svg{transform:none!important;}
       #inicio .hero-branch .stem{stroke-width:1.55!important;}
       #inicio .hero-branch .leaf{stroke-width:1.48!important;}
       #inicio .hero-branch .vein{stroke-width:1.18!important;}
-      #inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation-duration:1.3s!important;}
+      #inicio .hero-branch .stem,#inicio .hero-branch .leaf,#inicio .hero-branch .vein{animation-duration:.9s!important;}
       .music-toggle{top:auto;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));}
       #detalles{scroll-margin-top:clamp(2rem,7svh,4rem);}
       #detalles .countdown-medallion{width:min(75vw,330px);height:min(75vw,330px);padding:clamp(1.7rem,5vw,2.4rem) clamp(1.05rem,3.8vw,1.8rem);}
@@ -674,6 +695,7 @@
       #confirmacion .rsvp-card h2,#galeria #gallery-title,#fiesta .section-title,.gifts .section-title,.share h2{font-size:clamp(1.95rem,8.6vw,2.2rem);line-height:1.13;}
       .reveal{opacity:1;}
       .gifts{padding-block:5.5rem;}
+      #galeria.is-visible,.party.is-visible{animation:none;background-position:center 0;}
       .share.is-visible{animation:none;}
       .share{min-height:clamp(29rem,72svh,38rem);background:#504a40!important;background-image:linear-gradient(180deg,#322c24a8,#302e28df),url("assets/images/lorena-angelo-portada.jpeg")!important;background-position:center,center 45%;background-size:cover;}
       .share .kicker{display:none;}
@@ -719,7 +741,7 @@
       <section class="section" id="detalles" aria-labelledby="details-title"><div class="section-inner"><div class="countdown-medallion"><h2 class="section-title" id="details-title">Faltan</h2><div class="countdown" aria-label="Cuenta atrás para la boda"><div class="count"><strong data-unit="days">—</strong><span>Días</span></div><div class="count"><strong data-unit="hours">—</strong><span>Horas</span></div><div class="count"><strong data-unit="minutes">—</strong><span>Minutos</span></div><div class="count"><strong data-unit="seconds">—</strong><span>Segundos</span></div></div><span class="countdown-heart" aria-hidden="true">♥</span></div><div class="guest-invite"><span class="guest-number">♡</span><h3>INVITADOS</h3><p>Aquí aparecerán los nombres de cada invitado cuando preparemos las invitaciones personalizadas.</p><p class="guest-welcome">Nos hace mucha ilusión compartir este momento contigo. ¡Te esperamos!</p></div></div></section>
       <section class="section events" id="eventos" aria-labelledby="events-title"><div class="section-inner"><div class="section-heading"><span class="kicker">El gran día</span><h2 class="section-title" id="events-title">Nos encontraremos aquí</h2><p class="copy">Estamos preparando cada detalle para compartirlo contigo.</p></div><div class="event-grid"><article class="event-card" id="ceremonia"><span class="event-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="18" cy="27" r="11"/><circle cx="30" cy="27" r="11"/><path d="M21 11c0-3 5-3 5 0s-5 3-5 0zM24 13v3"/></svg></span><h3>Ceremonia</h3><h4>Día</h4><p>13 de marzo de 2027</p><p class="pending">Hora por confirmar</p><h4>Lugar</h4><p class="pending">Lugar por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article><article class="event-card" id="celebracion"><span class="event-seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 39h26M13 38V27h22v11M17 27c0-3 4-3 4-6 0-2-2-3-2-5M24 27c0-3 4-3 4-6 0-2-2-3-2-5M31 27c0-3 4-3 4-6 0-2-2-3-2-5"/><path d="M17 33h.01M24 33h.01M31 33h.01"/></svg></span><h3>Celebración</h3><h4>Día</h4><p>13 de marzo de 2027</p><h4>Lugar</h4><p class="pending">Lugar y horario por confirmar</p><span class="text-link">Cómo llegar · Próximamente</span></article></div></div></section>
       <section class="section rsvp" id="confirmacion" aria-labelledby="rsvp-title"><div class="rsvp-card"><h2 id="rsvp-title">Confirmación de asistencia</h2><p>Es importante que nos confirmes tu asistencia.</p><span class="pill" aria-disabled="true">Confirmar asistencia · Próximamente</span></div></section>
-      <section class="section gallery" id="galeria" aria-labelledby="gallery-title"><div class="section-inner"><div class="section-heading"><span class="kicker">Nuestra historia</span><h2 class="section-title" id="gallery-title">Retratos de Nuestro Amor</h2><p class="copy">Nuestra pedida y algunos de nuestros momentos favoritos.</p></div><div class="gallery-controls"><button class="gallery-arrow" type="button" data-gallery-direction="prev" aria-label="Ver recuerdos anteriores">‹</button><span>Desliza para ver todas las fotos</span><button class="gallery-arrow" type="button" data-gallery-direction="next" aria-label="Ver más recuerdos">›</button></div><div class="gallery-grid" role="region" aria-label="Vídeo y fotos de Lorena y Ángelo" tabindex="0"><figure class="gallery-video"><video controls muted playsinline preload="metadata" poster="assets/images/galeria/alianza.jpeg" aria-label="Vídeo de la pedida"><source src="assets/videos/pedida.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>La pedida · Vídeo sin sonido</figcaption></figure><figure class="gallery-photo"><a href="assets/images/galeria/alianza.jpeg"><img src="assets/images/galeria/alianza.jpeg" alt="El anillo de compromiso" loading="lazy"></a></figure><figure class="gallery-photo"><a href="assets/images/galeria/mirador.jpeg"><img src="assets/images/galeria/mirador.jpeg" alt="Lorena y Ángelo en un mirador de Toledo" loading="lazy"></a></figure><figure class="gallery-photo"><a href="assets/images/galeria/selfie-novios.jpeg"><img src="assets/images/galeria/selfie-novios.jpeg" alt="Lorena y Ángelo en un selfie" loading="lazy"></a></figure><figure class="gallery-photo"><a href="assets/images/galeria/en-la-moto.jpeg"><img src="assets/images/galeria/en-la-moto.jpeg" alt="Lorena y Ángelo en la moto junto al mar" loading="lazy"></a></figure></div></div></div></section>
+      <section class="section gallery" id="galeria" aria-labelledby="gallery-title"><div class="section-inner"><div class="section-heading"><span class="kicker">Nuestra historia</span><h2 class="section-title" id="gallery-title">Retratos de Nuestro Amor</h2><p class="copy">Nuestra pedida y algunos de nuestros momentos favoritos.</p></div><div class="gallery-controls"><button class="gallery-arrow" type="button" data-gallery-direction="prev" aria-label="Ver recuerdos anteriores">‹</button><span>Desliza para ver todas las fotos</span><button class="gallery-arrow" type="button" data-gallery-direction="next" aria-label="Ver más recuerdos">›</button></div><div class="gallery-grid" role="region" aria-label="Vídeo y fotos de Lorena y Ángelo" tabindex="0"><figure class="gallery-video"><video controls muted playsinline preload="none" poster="assets/images/galeria/alianza.jpeg" aria-label="Vídeo de la pedida"><source src="assets/videos/pedida.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video><figcaption>La pedida · Vídeo sin sonido</figcaption></figure><figure class="gallery-photo"><a href="assets/images/galeria/alianza.jpeg"><img src="assets/images/galeria/alianza.jpeg" alt="El anillo de compromiso" loading="lazy"></a></figure><figure class="gallery-photo"><a href="assets/images/galeria/mirador.jpeg"><img src="assets/images/galeria/mirador.jpeg" alt="Lorena y Ángelo en un mirador de Toledo" loading="lazy"></a></figure><figure class="gallery-photo"><a href="assets/images/galeria/selfie-novios.jpeg"><img src="assets/images/galeria/selfie-novios.jpeg" alt="Lorena y Ángelo en un selfie" loading="lazy"></a></figure><figure class="gallery-photo"><a href="assets/images/galeria/en-la-moto.jpeg"><img src="assets/images/galeria/en-la-moto.jpeg" alt="Lorena y Ángelo en la moto junto al mar" loading="lazy"></a></figure></div></div></div></section>
       <section class="section party" id="fiesta" aria-labelledby="party-title"><div class="section-inner"><div class="section-heading"><h2 class="section-title" id="party-title">Fiesta</h2><p class="party-intro">Hagamos juntos una fiesta única. Os dejamos algunos detalles a tener en cuenta.</p></div><div class="party-grid"><article class="party-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 34V10l19-4v24M18 15l19-4"/><ellipse cx="12" cy="35" rx="6" ry="4"/><ellipse cx="31" cy="31" rx="6" ry="4"/></svg></span><h3>Música</h3><p>¿Cuál es la canción que no debe faltar en la playlist de la fiesta?</p><span class="text-link">Sugerir canción · Próximamente</span></article><article class="party-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 9l10 7 10-7 6 8-7 5-2 19H17l-2-19-7-5 6-8Z"/><path d="M17 22h14M21 16l3 5 3-5"/></svg></span><h3>Dress code</h3><p>Una orientación para tu vestuario y una nota especial para ese día.</p><span class="text-link">Ver más · Próximamente</span></article><article class="party-card"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 8h18v5h5v29H10V13h5z"/><path d="M18 8a6 6 0 0 1 12 0M17 27l5 5 10-11"/></svg></span><h3>Tips y notas</h3><p>Información adicional para tener en cuenta: autobús, horarios y más.</p><span class="text-link">Más información · Próximamente</span></article></div></div></section>
       <section class="section gifts"><div class="section-inner"><span class="kicker">Un detalle para vosotros</span><h2 class="section-title">Regalos</h2><p>Si quieren incluir alguna indicación sobre regalos, la añadiremos en este espacio.</p><span class="text-link">Información próximamente</span></div></section>
       <section class="share"><span class="kicker">Compartamos este día</span><h2>Compartimos este día junto a ti</h2><p>Comparte tus fotos y vídeos de este hermoso día.</p><div class="qr-placeholder" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M10 24h9l5-7h16l5 7h9v29H10z"/><circle cx="32" cy="38" r="10"/><path d="M21 7h22v11H21zM27 12h10M47 8h9v8h-9z"/><path d="M26 7v5m5-5v5m5-5v5"/></svg></div><span class="hashtag">Hashtag de la boda · Por elegir</span></section>
@@ -739,30 +761,49 @@
   <script>
     if('scrollRestoration' in history)history.scrollRestoration='manual';window.scrollTo(0,0);
     const audio=document.getElementById('background-music');const entry=document.getElementById('entry-screen');const musicToggle=document.getElementById('music-toggle');const weddingDate=new Date('2027-03-13T16:00:00+01:00');
+    const mobileLayout = window.matchMedia('(max-width:700px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     function updateCountdown(){const remaining=Math.max(0,weddingDate-Date.now());const values={days:Math.floor(remaining/86400000),hours:Math.floor(remaining/3600000)%24,minutes:Math.floor(remaining/60000)%60,seconds:Math.floor(remaining/1000)%60};for(const [unit,value] of Object.entries(values)){const element=document.querySelector(`[data-unit="${unit}"]`);if(element)element.textContent=String(value).padStart(2,'0')}}
     function leaveEntry() {
-      entry.classList.add('leaving');
       entry.inert = true;
+      if (mobileLayout.matches || reducedMotion.matches) {
+        entry.hidden = true;
+      } else {
+        entry.classList.add('leaving');
+        window.setTimeout(() => { entry.hidden = true; }, 680);
+      }
       document.querySelector('.page-shell').inert = false;
       document.body.classList.remove('locked');
       document.body.classList.add('invitation-open');
       musicToggle.hidden = false;
       document.getElementById('hero-title').focus({ preventScroll: true });
-      window.setTimeout(() => { entry.hidden = true; }, 680);
     }
     function setMusicState(playing){musicToggle.setAttribute('aria-label',playing?'Pausar música':'Reproducir música');musicToggle.title=playing?'Pausar música':'Reproducir música'}
     document.getElementById('enter-with-music').addEventListener('click',async()=>{leaveEntry();try{await audio.play();setMusicState(true)}catch{setMusicState(false)}});
     document.getElementById('enter-without-music').addEventListener('click',()=>{leaveEntry();setMusicState(false)});
     musicToggle.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();setMusicState(true)}catch{setMusicState(false)}}else{audio.pause();setMusicState(false)}});
-    const proposalVideo=document.querySelector('#galeria .gallery-video video');
-    if(proposalVideo){proposalVideo.muted=true;proposalVideo.addEventListener('volumechange',()=>{if(!proposalVideo.muted)proposalVideo.muted=true});if('IntersectionObserver' in window){const proposalObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting&&entry.intersectionRatio>=.5){if(proposalVideo.paused){proposalVideo.muted=true;proposalVideo.play().catch(()=>{})}}else if(!entry.isIntersecting){proposalVideo.pause()}})},{threshold:[0,.5]});proposalObserver.observe(proposalVideo)}}
+    const proposalVideo = document.querySelector('#galeria .gallery-video video');
+    if (proposalVideo) {
+      proposalVideo.muted = true;
+      proposalVideo.addEventListener('volumechange', () => {
+        if (!proposalVideo.muted) proposalVideo.muted = true;
+      });
+      if ('IntersectionObserver' in window) {
+        const proposalObserver = new IntersectionObserver(([record]) => {
+          if (!record.isIntersecting && !proposalVideo.paused) {
+            proposalVideo.pause();
+          } else if (!mobileLayout.matches && record.intersectionRatio >= .5 && proposalVideo.paused) {
+            proposalVideo.play().catch(() => {});
+          }
+        }, { threshold: [0, .5] });
+        proposalObserver.observe(proposalVideo);
+      }
+    }
     const revealTargets=document.querySelectorAll('.guest-invite,.event-seal,.event-card,.rsvp-card,#galeria,.gallery-photo,.gallery-placeholder,.party,.party-card,.gifts .section-inner,.share,.footer');
     revealTargets.forEach((element,index)=>{element.classList.add('reveal');element.style.setProperty('--reveal-delay',`${(index%3)*110}ms`)});
     if('IntersectionObserver' in window){const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}})},{threshold:.14,rootMargin:'0px 0px -35px 0px'});revealTargets.forEach(element=>revealObserver.observe(element))}else{revealTargets.forEach(element=>element.classList.add('is-visible'))}
-    const mobileBranches=[...document.querySelectorAll('#inicio .hero-branch')];let branchFrame=0;
-    if(mobileBranches.length&&window.matchMedia('(max-width:700px)').matches){const updateBranchDrop=()=>{branchFrame=0;const progress=Math.min(1,Math.max(0,window.scrollY/Math.max(1,window.innerHeight)));mobileBranches.forEach((branch,index)=>branch.style.setProperty('--leaf-drop',`${(progress*(42-index*7)).toFixed(1)}px`))};window.addEventListener('scroll',()=>{if(!branchFrame)branchFrame=requestAnimationFrame(updateBranchDrop)},{passive:true});updateBranchDrop()}
-    const hero=document.querySelector('.hero');const pointerCards=document.querySelectorAll('.party-card');const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(finePointer&&!reduceMotion){hero.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;const bounds=hero.getBoundingClientRect();const x=(event.clientX-bounds.left)/bounds.width-.5;const y=(event.clientY-bounds.top)/bounds.height-.5;hero.style.setProperty('--pointer-x',`${(x*34).toFixed(1)}px`);hero.style.setProperty('--pointer-y',`${(y*24).toFixed(1)}px`);hero.style.setProperty('--content-x',`${(x*7).toFixed(1)}px`);hero.style.setProperty('--content-y',`${(y*5).toFixed(1)}px`)});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--pointer-x','0px');hero.style.setProperty('--pointer-y','0px');hero.style.setProperty('--content-x','0px');hero.style.setProperty('--content-y','0px')});pointerCards.forEach(card=>{card.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;const bounds=card.getBoundingClientRect();const x=(event.clientX-bounds.left)/bounds.width-.5;const y=(event.clientY-bounds.top)/bounds.height-.5;card.style.setProperty('--tilt-x',`${(x*3).toFixed(2)}deg`);card.style.setProperty('--tilt-y',`${(-y*3).toFixed(2)}deg`)});card.addEventListener('pointerleave',()=>{card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')})})}
+    const hero=document.querySelector('.hero');const pointerCards=document.querySelectorAll('.party-card');const finePointer=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if(finePointer&&!mobileLayout.matches&&!reducedMotion.matches){hero.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;const bounds=hero.getBoundingClientRect();const x=(event.clientX-bounds.left)/bounds.width-.5;const y=(event.clientY-bounds.top)/bounds.height-.5;hero.style.setProperty('--pointer-x',`${(x*34).toFixed(1)}px`);hero.style.setProperty('--pointer-y',`${(y*24).toFixed(1)}px`);hero.style.setProperty('--content-x',`${(x*7).toFixed(1)}px`);hero.style.setProperty('--content-y',`${(y*5).toFixed(1)}px`)});hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--pointer-x','0px');hero.style.setProperty('--pointer-y','0px');hero.style.setProperty('--content-x','0px');hero.style.setProperty('--content-y','0px')});pointerCards.forEach(card=>{card.addEventListener('pointermove',event=>{if(event.pointerType!=='mouse')return;const bounds=card.getBoundingClientRect();const x=(event.clientX-bounds.left)/bounds.width-.5;const y=(event.clientY-bounds.top)/bounds.height-.5;card.style.setProperty('--tilt-x',`${(x*3).toFixed(2)}deg`);card.style.setProperty('--tilt-y',`${(-y*3).toFixed(2)}deg`)});card.addEventListener('pointerleave',()=>{card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')})})}
     const photoDialog = document.getElementById('gallery-dialog');
     if (typeof photoDialog.showModal === 'function') {
       const enlargedPhoto = photoDialog.querySelector('img');
