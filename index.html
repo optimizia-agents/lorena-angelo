@@ -640,7 +640,12 @@
     #ceremonia,#celebracion{scroll-margin-top:1.5rem;}
 
     @media(max-width:700px){
-      .page-shell{overflow:clip;}
+      html{overflow-x:clip;}
+      body.locked{overflow:visible;}
+      .page-shell{overflow:visible;}
+      #entry-screen{touch-action:none;}
+      #galeria .gallery-grid{overscroll-behavior-inline:auto;touch-action:pan-y pinch-zoom;}
+      #galeria video{touch-action:pan-y pinch-zoom;}
       #entry-screen{background-size:cover!important;}
       #entry-screen:before{display:none;}
       #entry-screen .entry-card{animation:none;}
