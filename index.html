@@ -716,6 +716,26 @@
       #inicio .hero-branch-right{bottom:5rem!important;}
     }
     .event-card .venue-web{margin-top:.8rem;font-size:.9rem;}
+    #galeria .gallery-photo:nth-of-type(n){
+      height:auto;
+      aspect-ratio:auto;
+      align-self:start;
+      padding:0;
+      border:10px solid #fff;
+      border-bottom-width:48px;
+    }
+    #galeria .gallery-photo a,#galeria .gallery-video video{
+      width:100%;
+      height:auto;
+      aspect-ratio:1;
+    }
+    #galeria .gallery-photo img{display:block;}
+    #galeria .gallery-video{height:auto;align-self:start;}
+    #galeria .gallery-video video{flex:none;object-fit:contain;}
+    @media(min-width:701px){#galeria .gallery-grid{padding-bottom:3rem;}}
+    @media(max-width:700px){
+      #galeria .gallery-photo:nth-of-type(n){border-width:6px 6px 16px;}
+    }
   </style>
 </head>
 <body class="locked">
