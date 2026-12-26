@@ -751,8 +751,12 @@
       .gallery-video figcaption.motion-in-view .play-illustration{animation:icon-pulse 4.8s ease-in-out infinite;}
       #ceremonia .event-seal.motion-in-view .icon-spark{animation:icon-glimmer 4.8s .26s ease-out infinite;}
       #celebracion .event-seal.motion-in-view :is(.toast-left,.toast-right){transform-box:fill-box;transform-origin:center bottom;animation:icon-toast 4.8s ease-in-out infinite;}
-      #celebracion .toast-left{--toast-angle:10deg;}
-      #celebracion .toast-right{--toast-angle:-10deg;}
+      #celebracion .toast-left{--toast-angle:18deg;}
+      #celebracion .toast-right{--toast-angle:-18deg;}
+      .party-card.motion-in-view .symbol svg > :not(.icon-spark){transform-box:fill-box;transform-origin:center;animation:icon-lift 4.8s ease-in-out infinite;}
+      .party-card:nth-child(2).motion-in-view .symbol svg > :not(.icon-spark){animation-name:icon-sway;}
+      .party-card:nth-child(3).motion-in-view .symbol svg > :not(.icon-spark){animation-name:icon-pulse;}
+      .rsvp-card.motion-in-view .rsvp-illustration,.qr-placeholder.motion-in-view svg{animation:icon-lift 4.8s ease-in-out infinite;}
     }
     @keyframes icon-arrival{
       0%{transform:translateY(4px) scale(.93);}
@@ -760,18 +764,27 @@
       100%{transform:none;}
     }
     @keyframes icon-toast{
-      0%,20%,100%{transform:none;}
-      9%{transform:rotate(var(--toast-angle));}
-      14%{transform:rotate(calc(var(--toast-angle) * -.23));}
+      0%,27%,100%{transform:none;}
+      10%,14%{transform:rotate(var(--toast-angle));}
+      20%{transform:rotate(calc(var(--toast-angle) * -.3));}
     }
     @keyframes icon-pulse{
-      0%,17%,100%{transform:none;}
-      8%{transform:scale(1.13);}
+      0%,25%,100%{transform:none;}
+      10%,14%{transform:scale(1.24);}
+    }
+    @keyframes icon-lift{
+      0%,26%,100%{transform:none;}
+      10%,14%{transform:translateY(-5px) scale(1.08);}
+    }
+    @keyframes icon-sway{
+      0%,28%,100%{transform:none;}
+      8%{transform:rotate(-13deg);}
+      17%{transform:rotate(11deg);}
     }
     @keyframes icon-glimmer{
-      0%,18%,100%{opacity:1;}
-      4%,14%{opacity:.42;}
-      9%{opacity:1;}
+      0%,26%,100%{opacity:.72;}
+      7%,21%{opacity:.2;}
+      13%,16%{opacity:1;stroke-width:2.6;}
     }
     @keyframes icon-spark-in{
       0%{opacity:0;}
