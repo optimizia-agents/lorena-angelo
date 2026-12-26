@@ -886,6 +886,15 @@
         transform:translateX(-50%);
       }
     }
+    #inicio .hero-scroll{min-width:44px;color:#fff;}
+    #inicio .hero-scroll svg{filter:drop-shadow(0 1px 3px #241d18b3);}
+    @media(prefers-reduced-motion:no-preference){
+      #inicio .hero-scroll svg{animation:cover-scroll-hint 3.2s ease-in-out infinite;}
+    }
+    @keyframes cover-scroll-hint{
+      0%,32%,100%{transform:translateY(0);}
+      16%{transform:translateY(8px);}
+    }
   </style>
 </head>
 <body class="locked">
@@ -913,7 +922,7 @@
 <path class="vein" pathLength="100" d="M143 12 C165 65 205 79 232 130"/>
 <path class="leaf" pathLength="100" d="M104 113 C143 131 166 171 146 222 C115 192 96 147 104 113Z"/>
 <path class="vein" pathLength="100" d="M104 113 C124 145 142 184 146 222"/></g></svg></div>
-<div class="hero-content"><span class="hero-date">13.03.2027</span><h1 id="hero-title" tabindex="-1"><span class="name">Lorena</span><span class="heart-seal" aria-label="y"><span>&amp;</span></span><span class="name">Ángelo</span></h1><p class="hero-quote">Nos hace mucha ilusión celebrar este día con las personas que queremos.</p><a class="hero-scroll" href="#detalles">Ver los detalles<span aria-hidden="true">⌄</span></a></div></section>
+<div class="hero-content"><span class="hero-date">13.03.2027</span><h1 id="hero-title" tabindex="-1"><span class="name">Lorena</span><span class="heart-seal" aria-label="y"><span>&amp;</span></span><span class="name">Ángelo</span></h1><p class="hero-quote">Nos hace mucha ilusión celebrar este día con las personas que queremos.</p><a class="hero-scroll" href="#detalles" aria-label="Ir a la cuenta atrás"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="m7 15 13 13 13-13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></section>
       <section class="section" id="detalles" aria-labelledby="details-title"><div class="section-inner"><div class="countdown-medallion"><svg class="countdown-rings" viewBox="0 0 400 400" aria-hidden="true">
       <path d="M199 13C299 7 380 78 385 179C392 279 325 374 221 384C114 396 27 329 15 228C1 122 85 23 199 13Z"/>
       <path d="M195 21C293 12 374 87 385 186C394 282 316 369 207 377C107 384 20 307 14 213C6 117 87 32 195 21Z"/>
