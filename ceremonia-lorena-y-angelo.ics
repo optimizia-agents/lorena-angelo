@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Lorena y Angelo//Invitacion de boda//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:ceremonia-20270313@lorena-angelo.optimizia-agents.github.io
+DTSTAMP:20261227T000000Z
+DTSTART:20270313T113000Z
+SUMMARY:Ceremonia de Lorena y Ángelo
+LOCATION:Parroquia Ntra. Sra. de la Asunción\, C/ Iglesia\, 1\,
+ 45860 Villacañas (Toledo)
+URL:https://optimizia-agents.github.io/lorena-angelo/#ceremonia
+END:VEVENT
+END:VCALENDAR
