@@ -938,10 +938,64 @@
       0%,32%,100%{transform:none;opacity:.65;}
       12%,21%{transform:scale(1.45) rotate(25deg);stroke:#b47c35;opacity:1;}
     }
+    #entry-screen .entry-card{
+      width:min(100%,36rem);
+      padding:1.55rem clamp(1.15rem,4vw,2.4rem) 1.65rem;
+      border:1px solid #fff0d466;
+      border-radius:1.45rem;
+      background:linear-gradient(155deg,#241f1bb3,#30251ee8);
+      box-shadow:0 12px 35px #18130f40;
+    }
+    #entry-screen .entry-card .entry-heart{
+      width:max-content;
+      margin:0 auto .65rem;
+      color:#e38d88;
+      font-size:clamp(2rem,7vw,2.65rem);
+    }
+    #entry-screen .entry-card .kicker{
+      color:#f3e0bd!important;
+      font-size:.75rem;
+      letter-spacing:.14em;
+    }
+    #entry-screen .entry-card h2{
+      margin:.4rem auto 0;
+      font-size:clamp(2rem,10vw,3.3rem);
+      letter-spacing:-.025em;
+    }
+    #entry-screen .entry-card h2::after{
+      content:"";
+      display:block;
+      width:4.25rem;
+      height:1px;
+      margin:.75rem auto;
+      background:linear-gradient(90deg,transparent,#e9cf9e,transparent);
+    }
+    #entry-screen .entry-card p{margin:0 auto;color:#fff4e8;}
+    #entry-screen .entry-actions{gap:.65rem;margin-top:1.05rem;}
+    #entry-screen .entry-actions button{
+      min-height:44px;
+      border:1px solid #f4e3bfaa;
+      background:#edddbd;
+      color:#35291d;
+      font-size:.875rem;
+      font-weight:700;
+      letter-spacing:.01em;
+      text-transform:none;
+    }
+    #entry-screen #enter-without-music{background:transparent;color:#fff7e9;}
+    #entry-screen .entry-actions button:focus-visible{outline:2px solid #fff7e9;outline-offset:3px;}
+    @media(max-width:700px){
+      #entry-screen{
+        align-items:end;
+        padding-bottom:max(clamp(1.15rem,5svh,2.65rem),env(safe-area-inset-bottom));
+      }
+      #entry-screen .entry-card{padding:1.15rem .9rem 1.2rem;}
+      #entry-screen .entry-actions button{width:min(100%,17.5rem);}
+    }
   </style>
 </head>
 <body class="locked">
-  <div class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description"><div class="entry-card"><span class="entry-heart" aria-hidden="true">♥︎</span><span class="kicker" style="color:#fff">Bienvenidos a la invitación de</span><h2 id="entry-title">Lorena y Ángelo</h2><p id="entry-description">La música de fondo es parte de la experiencia</p><div class="entry-actions"><button id="enter-with-music" type="button">Ingresar con música</button><button id="enter-without-music" type="button">Ingresar sin música</button></div></div></div>
+  <div class="entry-screen" id="entry-screen" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description"><div class="entry-card"><span class="entry-heart" aria-hidden="true">♥︎</span><span class="kicker" style="color:#fff">Bienvenidos a la invitación de</span><h2 id="entry-title">Lorena y Ángelo</h2><p id="entry-description">¿Quieres escuchar la música de fondo?</p><div class="entry-actions"><button id="enter-with-music" type="button">Entrar con música</button><button id="enter-without-music" type="button">Entrar sin música</button></div></div></div>
   <div class="page-shell" inert>
     <main>
       <section class="hero" id="inicio" aria-labelledby="hero-title"><div class="hero-backdrop" aria-hidden="true"></div><img class="hero-photo" src="assets/images/lorena-angelo-atardecer.jpeg" alt="" aria-hidden="true"><div class="hero-wave" aria-hidden="true"></div><div class="hero-branch hero-branch-left" aria-hidden="true"><svg viewBox="0 0 280 340" role="presentation"><g class="sprig"><path class="stem" pathLength="100" d="M143 -8 C146 46 121 90 91 131 S43 220 29 290"/>
